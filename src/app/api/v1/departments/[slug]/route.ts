@@ -9,7 +9,7 @@ interface Props {
 
 export async function GET(_request: Request, { params }: Props) {
   const { slug } = await params;
-  const department = getDepartmentBySlug(decodeURIComponent(slug));
+  const department = getDepartmentBySlug(slug);
 
   if (!department) {
     return apiError(`Department not found: ${slug}`, "not_found", 404);
