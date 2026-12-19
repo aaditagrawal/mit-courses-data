@@ -9,11 +9,11 @@ interface Props {
 
 export async function GET(_request: Request, { params }: Props) {
   const { code } = await params;
-  const decodedCode = decodeURIComponent(code).trim();
-  const course = getCourseByCode(decodedCode);
+  const trimmedCode = code.trim();
+  const course = getCourseByCode(trimmedCode);
 
   if (!course) {
-    return apiError(`Course not found: ${decodedCode}`, "not_found", 404);
+    return apiError(`Course not found: ${trimmedCode}`, "not_found", 404);
   }
 
   return apiSuccess(course);
