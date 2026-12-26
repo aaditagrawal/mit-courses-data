@@ -125,11 +125,17 @@ npm run lint
 
 ### Deployment
 
-The project is configured for deployment on Vercel. You can deploy using:
+The project deploys to Cloudflare Pages using `@cloudflare/next-on-pages`:
 
 ```bash
-npm run deploy
+bun run pages:deploy
 ```
+
+The root `_routes.json` keeps `/`, `/index.html`, and `/index.rsc` outside Pages Functions so homepage requests do not consume the Workers daily request allowance. API routes and dynamic course pages still run through Functions.
+
+On `courses.coolstuff.work`, a Cloudflare URL Rewrite Rule maps `GET` and `HEAD` requests for `/` with the `RSC: 1` header to `/index.rsc`, preserving the query string. This preserves Next.js client navigation when the homepage is served statically. `public/_headers` supplies the RSC response's `text/x-component` content type. Configure the same rewrite when moving the production site to another custom domain.
+
+Navigation links disable automatic prefetching. The deployed Next.js adapter repeatedly refetched visible links while a page was idle, consuming Function requests. Links still fetch their destination when clicked.
 
 ## Data Structure
 
@@ -140,6 +146,20 @@ Course data is stored in JSON files in the `branch-json/` directory. Each file r
 - Prerequisites
 - Descriptions
 - Relationships to other courses
+
+### Inter-institute electives
+
+`branch-json/iie.json` combines historical MIT curriculum records with recent public elective-allocation listings and official library archive labels. Every IIE record includes `sources` (title, URL, and scope) and `notes` that distinguish historical syllabi, recent allocation evidence, archive labels, and related MAHE certificate courses. Sources are also displayed on the course page and included in the course API response.
+
+The official [2018–2022 Aeronautical course outline](https://cia.manipal.edu/content/dam/manipal/mu/mit/documents/B.Tech.%20Aeronautical-Structure.pdf#page=26) contains the historical inter-institute syllabi on PDF pages 26–28 (printed pages 285–287). Its credit structures describe that curriculum, not a guarantee of current credits or availability. Recent allocation evidence comes from the revision-pinned [VI and VII semester datasets](https://github.com/aaditagrawal/elective-cutoffs/tree/60b3c1186d4f93b27c2da8e57a3a994127bf913c/data). Allocation listings establish course codes and titles, not syllabi or credits.
+
+The `archive_listing` flag identifies public labels in the [MIT Central Library question-paper catalogue](https://mitmpllibportal.manipal.edu/question-papers-1). Those PDFs require SSO; catalogue labels do not verify internal PDF headings, exact examination dates, syllabi, or credits. Related curriculum with a placeholder code is not assigned to a numeric IIE code without an explicit mapping. Additional search-index excerpts (`search_index_excerpt`) and readable third-party examination previews (`secondary_preview`) are qualified individually in notes and sources. Examination coverage is not promoted to a formal syllabus; truncated or blurred material is not completed by inference.
+
+Verified syllabi are stored as separate topic groups in the `syllabus` array rather than one paragraph per course. Group boundaries follow the subject matter; names, examples, and shared explanations stay together. Splitting topics preserves source wording and order rather than inventing additional units or teaching hours.
+
+Unknown credits remain `null`, missing syllabi remain empty, and data-quality `flags` identify incomplete or historical records. A single offering semester is left unknown where the evidence is limited to dated allocation lists or varies by year. Related certificate-course descriptions belong in `notes`, not the MIT `syllabus`; related books are not listed as prescribed `references` without evidence. In particular, historical Yoga (`IIE 4307`) and recent Yoga (`IIE 4324`) remain separate until an official equivalence is established. These records do not automatically change any degree's elective pool.
+
+Run `bun test src/lib/courses.test.ts` to check IIE catalogue and search integration. Run `bun scripts/generate-data.ts` if static JSON exports are needed; the application and API import the branch data directly.
 
 ## Development Guidelines
 
@@ -152,7 +172,7 @@ Course data is stored in JSON files in the `branch-json/` directory. Each file r
 ### Customizing the UI
 
 - Modify components in the `src/components/` directory
-- Update styles in the `src/styles/` directory
+- Update styles in the `src/styles/` StyleX modules and `src/app/globals.css`
 - Configure theme in `src/components/theme-provider.tsx`
 
 ### Adding New Features
