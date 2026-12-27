@@ -11,7 +11,14 @@
     "directory": ".vercel/output/static",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/*", "!/", "!/index.html", "!/index.rsc", "!/_next/static/*"],
+    "run_worker_first": [
+      "/*",
+      "!/",
+      "!/index.html",
+      "!/index.rsc",
+      "!/favicon.ico",
+      "!/_next/static/*",
+    ],
   },
   "observability": {
     "enabled": true,
