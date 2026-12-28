@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/command";
 import { CourseSummary, SearchResult } from "@/lib/courses";
 import { DegreeSummary } from "@/lib/degrees";
+import { SearchButton } from "./SearchButton";
 import { useCommandMenu } from "@/lib/command-menu-context";
 import { getCourseLink } from "@/lib/utils";
 
@@ -298,18 +299,6 @@ export function GlobalCommandDialog({ courses, degrees }: Props) {
 
 export function CommandMenuTrigger() {
   const { setOpen } = useCommandMenu();
-
-  return (
-    <button
-      type="button"
-      onClick={() => setOpen(true)}
-      className={styleClass("componentsCommandMenuStyle15")}
-    >
-      <Search className={styleClass("appNotFoundStyle11")} />
-      <span className={styleClass("componentsCommandMenuStyle17")}>Search courses...</span>
-      <kbd className={styleClass("componentsCommandMenuStyle18")}>
-        <span className={styleClass("componentsApiDocsPageStyle27")}>⌘</span>K
-      </kbd>
-    </button>
-  );
+  const open = () => setOpen(true);
+  return <SearchButton onClick={open} />;
 }

@@ -1,6 +1,6 @@
 # Course Explorer
 
-A modern course exploration platform built with Next.js, featuring an interactive network graph visualization of course relationships and a clean, responsive UI.
+Browse MIT Manipal courses and degree plans, search syllabi, and explore the course graph. The production site serves static HTML from Cloudflare and runs the REST API in a Worker.
 
 ## About the Project
 
@@ -8,7 +8,7 @@ Course Explorer is designed to help students and educators visualize and explore
 
 ## Features
 
-- **Interactive Course Network Visualization**: Explore course relationships through an interactive graph powered by vis-network
+- **Interactive Course Network Visualization**: Explore the precomputed graph with Canvas 2D and optional WebGL 2 acceleration
 - **Advanced Search**: Quickly find courses using the command menu with fuzzy search capabilities
 - **Course Details**: View comprehensive information about each course including prerequisites and descriptions
 - **Dark/Light Mode**: Toggle between themes for comfortable viewing
@@ -21,14 +21,14 @@ The application is live at: [https://courses.coolstuff.work](https://courses.coo
 
 ## Technology Stack
 
-- **Framework**: Next.js 16 with App Router
+- **Framework**: Next.js 16 App Router with a Bun static build for production
 - **Language**: TypeScript
 - **UI Components**: Radix UI, shadcn/ui
-- **Styling**: Tailwind CSS
-- **Visualization**: vis-network for course relationship graphs
+- **Styling**: StyleX and CSS
+- **Visualization**: vis-network layout at build time, custom Canvas and WebGL renderers in production
 - **Icons**: Lucide React
 - **State Management**: React Context API
-- **Deployment**: Vercel
+- **Deployment**: Cloudflare Workers Static Assets
 
 ## Project Structure
 
@@ -57,87 +57,36 @@ Detailed course information including title, code, description, prerequisites, a
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+ or Bun 1.0+
-- npm, yarn, pnpm, or bun package manager
-
-### Installation
+Use the Bun version pinned in `package.json` and Node.js 24. Run the following in the repository root.
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/course-web.git
-cd course-web
-
-# Install dependencies
-npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
+bun install --frozen-lockfile
+bun run dev               # Next.js development server
+bun run workers:preview   # production version in the local Workers runtime
 ```
 
-### Running the Development Server
+### Verification
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun run lint
+bun run format:check
+bun run typecheck
+bun run build             # Next.js
+bun run workers:test      # static build, tests and Wrangler dry run
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Production deployment
 
-### Building for Production
+Cloudflare Workers Builds runs `bun run workers:build` and then `bun run workers:deploy` on pushes to `main`. The configuration in [wrangler.worker.jsonc](wrangler.worker.jsonc) serves [courses.coolstuff.work](https://courses.coolstuff.work). The separate Pages fallback uses `bun run pages:build` and [wrangler.jsonc](wrangler.jsonc).
 
-```bash
-npm run build
-# or
-yarn build
-# or
-pnpm build
-# or
-bun run build
-```
+- The [build](scripts/static/build.ts) compiles the existing route components and StyleX styles to `out/public`. The course catalogue, degree pages, docs, project pages and map load as static documents. Navigation prefetches only on intent in supporting browsers. Content-addressed assets can be cached for a year. HTML revalidates.
+- [Graph layout](scripts/static/map/layout.ts) runs at build time. The first frame uses Canvas 2D. Accelerated browsers can switch to WebGL after that frame. Pointer interactions use a spatial grid. Dragging a node briefly resumes the simulation.
+- The keyboard menu shows local code, title and department matches while the API ranks full-text results. Ctrl+K or Cmd+K opens it from any page. User theme choices persist across pages.
+- Only `/api` and `/api/*` run the [Worker](scripts/static/worker.ts). The [ranked index](scripts/static/ranked/build.ts) is generated from the same records as the pages. It stays outside the public directory. Rebuild whenever data changes. Run `bun run workers:build --force` to bypass the content check. The layout cache in `.wrangler/layout-cache` is disposable.
+- The custom domain still rewrites homepage requests from older Next.js clients with the RSC header to `/index.rsc`. The static build returns HTML there so these clients can reload the page. New pages use ordinary links.
+- The static build includes the Instrument Sans subsets used by the original Next.js build, with their [OFL license](scripts/static/fonts/OFL.txt). It also serves Commit Mono, the vis-network license, and the existing small favicon.
 
-### Running the Production Server
-
-```bash
-npm start
-# or
-yarn start
-# or
-pnpm start
-# or
-bun run start
-```
-
-### Linting
-
-```bash
-npm run lint
-```
-
-### Deployment
-
-The project deploys to Cloudflare Pages using `@cloudflare/next-on-pages`:
-
-```bash
-bun run pages:deploy
-```
-
-The production Worker and the Pages fallback serve `/`, `/index.html`, `/index.rsc` and `/favicon.ico` directly from static assets. The Worker uses `assets.run_worker_first` in `wrangler.worker.jsonc` and Pages uses `_routes.json`. API routes and dynamic course pages still run through the application.
-
-Keep `src/app/favicon.ico` as a small multi-resolution ICO with 16, 32 and 48 px RGBA images. Next.js versions its link and the browser caches the icon for a day. The app bundles the Latin Commit Mono font from Fontsource alongside the other versioned static files.
-
-On `courses.coolstuff.work`, a Cloudflare URL Rewrite Rule maps `GET` and `HEAD` requests for `/` with the `RSC: 1` header to `/index.rsc`, preserving the query string. This preserves Next.js client navigation when the homepage is served statically. `public/_headers` supplies the RSC response's `text/x-component` content type. Configure the same rewrite when moving the production site to another custom domain.
-
-Navigation links disable automatic prefetching. The deployed Next.js adapter repeatedly refetched visible links while a page was idle, consuming Function requests. Links still fetch their destination when clicked.
+To roll back a production release, redeploy the preceding version of `mit-courses-data` in Cloudflare Workers, then revert the release commit on `main` to keep subsequent builds consistent.
 
 ## Data Structure
 
