@@ -9,14 +9,13 @@ interface Props {
 
 export async function GET(_request: Request, { params }: Props) {
   const { slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
-  const degree = getDegreeData(decodedSlug);
+  const degree = getDegreeData(slug);
 
   if (!degree) {
-    return apiError(`Degree not found: ${decodedSlug}`, "not_found", 404);
+    return apiError(`Degree not found: ${slug}`, "not_found", 404);
   }
 
-  return apiSuccess({ slug: decodedSlug, ...degree });
+  return apiSuccess({ slug, ...degree });
 }
 
 export async function OPTIONS() {
