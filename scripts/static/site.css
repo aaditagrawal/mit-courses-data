@@ -1,0 +1,39 @@
+#palette {
+  margin: 0;
+  right: auto;
+  bottom: auto;
+  max-height: calc(100dvh - 2rem);
+  color: var(--foreground);
+}
+#palette:not([open]),
+#palette [hidden] {
+  display: none !important;
+}
+#palette::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+html:has(#palette[open]) {
+  overflow: hidden;
+}
+#palette input {
+  min-width: 0;
+  padding-right: 1.6rem;
+}
+#matches {
+  max-height: min(300px, calc(100dvh - 7rem)) !important;
+  overscroll-behavior: contain;
+}
+#matches a,
+summary {
+  cursor: pointer;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+#progress {
+  display: block;
+}

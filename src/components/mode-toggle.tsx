@@ -20,12 +20,12 @@ export function ModeToggle() {
     return null;
   }
 
+  return <ThemeButton onClick={() => setTheme(theme === "dark" ? "light" : "dark")} />;
+}
+
+export function ThemeButton({ onClick }: { onClick?: React.MouseEventHandler<HTMLButtonElement> }) {
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-    >
+    <Button variant="ghost" size="icon" data-toggle-theme="" onClick={onClick}>
       <Sun className={styleClass("componentsModeToggleStyle1")} />
       <Moon className={styleClass("componentsModeToggleStyle2")} />
       <span className={styleClass("componentsModeToggleStyle3")}>Toggle theme</span>

@@ -61,10 +61,10 @@ const ENDPOINTS = [
   },
 ];
 
-export function ApiDocsPage() {
+export function ApiDocsPage({ origin }: { origin?: string } = {}) {
   const [copied, setCopied] = useState(false);
   // Undefined while server-rendering; optional chaining keeps the SSR value "".
-  const baseUrl = globalThis.window?.location.origin ?? "";
+  const baseUrl = origin ?? globalThis.window?.location.origin ?? "";
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(getApiDocsMarkdown(baseUrl));
@@ -98,6 +98,7 @@ export function ApiDocsPage() {
               size="sm"
               xstyle={styles.appCourseCodePageStyle16}
               className="sx-appCourseCodePageStyle16 ui-text-defined"
+              data-copy-docs=""
               onClick={handleCopy}
             >
               {copied ? (
@@ -128,7 +129,7 @@ export function ApiDocsPage() {
 
         <section className={styleClass("appCourseCodePageStyle26")}>
           <h2 className={styleClass("componentsApiDocsPageStyle17")}>Base URL</h2>
-          <code className={styleClass("componentsApiDocsPageStyle18")}>
+          <code data-api-base="" className={styleClass("componentsApiDocsPageStyle18")}>
             {baseUrl || "https://courses.coolstuff.work"}
           </code>
         </section>
@@ -180,6 +181,7 @@ export function ApiDocsPage() {
                 )}
                 {ep.example && baseUrl && (
                   <a
+                    data-api-example={ep.example}
                     href={`${baseUrl}${ep.example}`}
                     target="_blank"
                     rel="noopener noreferrer"

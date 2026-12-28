@@ -91,6 +91,8 @@ jobs:
             ${{ runner.os }}-next-
       - run: bun install --frozen-lockfile
       - run: bun run build
+      - name: Verify the production site and Worker bundle
+        run: bun run workers:test
 
   pages-build:
     name: Cloudflare Pages build
