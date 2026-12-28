@@ -1,7 +1,7 @@
-// Layout of index.bin, shared by the generator (build.ts) and the reader (engine.ts).
+// Layout of the uncompressed search index, shared by the generator (build.ts) and the reader (engine.ts).
 // Little endian, every section 8-byte aligned. Header: magic, version, course count, section count, then (offset, bytes) pairs.
 export const MAGIC = 0x4d495453,
-  VERSION = 2;
+  VERSION = 3;
 export const DOC_BITS = 11,
   DOC_MASK = (1 << DOC_BITS) - 1,
   TF_OVERFLOW = 31;
@@ -9,8 +9,6 @@ export const SECTIONS = [
   "strings", // JSON: alphabet, departments, branches, tag lists, titles, codes, degrees
   "courseJson",
   "courseOff",
-  "degreeJson",
-  "degreeOff",
   "group",
   "tagId",
   "titleFirst",

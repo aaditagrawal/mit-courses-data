@@ -1,7 +1,7 @@
 import MiniSearch, { SearchResult as MiniSearchResult } from "minisearch";
 import { getAllCourses, getAllFiles, getDepartmentData, SearchResult } from "@/lib/courses";
 import { DegreeSummary, getAllDegreeSummaries } from "@/lib/degrees";
-import { Page } from "@/lib/api/params";
+
 import {
   CourseCorpus,
   FieldBuffer,
@@ -12,7 +12,12 @@ import {
   forEachMatchWithin,
   getCourseCorpus,
   normalizeSearchText,
-} from "@/lib/api/corpus";
+} from "./corpus";
+
+interface Page<T> {
+  data: T[];
+  total: number;
+}
 
 export interface CourseSearchOptions {
   q?: string;
@@ -491,7 +496,7 @@ function rankedPage(
     window = window.subarray(0, need);
   }
 
-  const page = Array.from(window).sort((a, b) => compareRank(a, b, scores, ordinals));
+  const page = Array.from(window).toSorted((a, b) => compareRank(a, b, scores, ordinals));
 
   const data: SearchResult[] = [];
   for (let i = offset; i < page.length && data.length < limit; i++) {
@@ -596,7 +601,7 @@ function selectDegrees(query: string, limit: number, offset: number): Page<Degre
 }
 
 /* -------------------------------------------------------------------------- */
-/* Public API                                                                 */
+/* Catalogue selectors                                                                 */
 /* -------------------------------------------------------------------------- */
 
 export function searchCourses(options: CourseSearchOptions) {
@@ -689,7 +694,7 @@ export function getDepartmentSummaries() {
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .toSorted((a, b) => a.name.localeCompare(b.name));
 
   return departmentSummariesCache;
 }

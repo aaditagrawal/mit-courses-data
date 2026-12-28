@@ -353,6 +353,9 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
     // Create network
     const network = new Network(containerRef.current, { nodes, edges }, options);
 
+    // Keep the layout stable once the initial offscreen computation completes.
+    network.once("stabilizationIterationsDone", () => network.setOptions({ physics: false }));
+
     // Handle node clicks
     network.on("click", (params) => {
       if (params.nodes.length > 0) {

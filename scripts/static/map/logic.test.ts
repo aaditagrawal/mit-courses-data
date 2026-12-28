@@ -57,7 +57,7 @@ test("the hit grid agrees with a full scan before and after movement", () => {
     }
   }
 });
-test("a dragged hub stays pinned while the neighbourhood moves", () => {
+test("the build-time layout solver respects fixed nodes", () => {
   const s = scene(),
     p = createPhysics(s.n, s.x, s.y, s.r, s.from, s.to);
   const hub = s.kind.indexOf(1),

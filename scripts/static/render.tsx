@@ -2,13 +2,12 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { styleClass } from "@/styles/classes";
 import { ThemeButton } from "@/components/mode-toggle";
-import { ApiDocsPage } from "@/components/ApiDocsPage";
 import { getAllCourses } from "@/lib/courses";
 import { getAllDegrees } from "@/lib/degrees";
 import Home from "@/app/page";
 import NotFound from "@/app/not-found";
 import * as degrees from "@/app/degree/page";
-import * as docs from "@/app/api-docs/page";
+import * as docs from "@/app/webmcp/page";
 import * as graph from "@/app/explore/page";
 import * as mini from "@/app/mini-projects/page";
 import * as project from "@/app/project-work/page";
@@ -72,7 +71,7 @@ export async function render(index: string, icon: string, font: string, script: 
     },
     <Home />,
   );
-  page("/api-docs", docs.metadata, <ApiDocsPage origin="https://courses.coolstuff.work" />);
+  page("/webmcp", docs.metadata, <docs.default />);
   page("/explore", graph.metadata, <graph.default />);
   page("/degree", degrees.metadata, <degrees.default />);
   page("/mini-projects", mini.metadata, <mini.default />);

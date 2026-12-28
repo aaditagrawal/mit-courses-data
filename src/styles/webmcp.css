@@ -1,0 +1,127 @@
+#webmcp-guide {
+  --panel: color-mix(in oklab, var(--muted) 36%, transparent);
+}
+#webmcp-guide section > p,
+#webmcp-guide form p,
+#webmcp-guide [data-support],
+#webmcp-guide section + p,
+#webmcp-guide details,
+#webmcp-guide [data-answer] {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+#webmcp-guide section > p {
+  margin-top: 0.5rem;
+}
+#webmcp-guide form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: clamp(0.9rem, 3vw, 1.35rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#webmcp-guide h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+#webmcp-guide textarea,
+#webmcp-guide pre,
+#webmcp-guide code,
+#webmcp-guide form button {
+  font-family: "Commit Mono", monospace;
+}
+#webmcp-guide textarea,
+#webmcp-guide pre {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 0.55rem 0.75rem;
+  background: var(--panel);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+#webmcp-guide textarea {
+  resize: vertical;
+  min-height: 2.5rem;
+  field-sizing: content;
+}
+#webmcp-guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: min(24rem, 52dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#webmcp-guide [data-example],
+#webmcp-guide [data-answer] {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+#webmcp-guide [data-answer] {
+  justify-content: space-between;
+}
+#webmcp-guide [data-answer]:has(output:empty) {
+  display: none;
+}
+#webmcp-guide form button:not([hidden]) {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#webmcp-guide button[type="submit"] {
+  min-height: 2.5rem;
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+#webmcp-guide button[type="submit"]:hover {
+  opacity: 0.86;
+}
+#webmcp-guide button:disabled {
+  opacity: 0.55;
+}
+#webmcp-guide summary {
+  cursor: pointer;
+  width: max-content;
+  font-size: 0.8rem;
+}
+#webmcp-guide summary::before {
+  content: "+ ";
+}
+#webmcp-guide details[open] summary::before {
+  content: "− ";
+}
+#webmcp-guide summary:hover,
+#webmcp-guide [data-hide]:hover,
+#webmcp-guide dt {
+  color: var(--foreground);
+}
+#webmcp-guide dl > div {
+  margin-block: 0.45rem;
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 22%) 1fr;
+  font-size: 0.8rem;
+}
+@media (max-width: 36rem) {
+  #webmcp-guide [data-example] {
+    flex-direction: column;
+  }
+  #webmcp-guide textarea {
+    min-height: 4.1rem;
+    font-size: 1rem;
+  }
+  #webmcp-guide dl > div {
+    display: block;
+  }
+}

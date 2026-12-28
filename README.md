@@ -1,6 +1,6 @@
 # Course Explorer
 
-Browse MIT Manipal courses and degree plans, search syllabi, and explore the course graph. The production site serves static HTML from Cloudflare and runs the REST API in a Worker.
+Browse MIT Manipal courses and degree plans, search syllabi, and explore the course graph. Cloudflare serves the static site. Search and the read-only WebMCP tools run in the browser.
 
 ## About the Project
 
@@ -13,7 +13,7 @@ Course Explorer is designed to help students and educators visualize and explore
 - **Course Details**: View comprehensive information about each course including prerequisites and descriptions
 - **Dark/Light Mode**: Toggle between themes for comfortable viewing
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Modern UI**: Built with Radix UI components and Tailwind CSS for a polished user experience
+- [WebMCP tools](https://courses.coolstuff.work/webmcp) for searching the catalogue and reading published records
 
 ## Live Demo
 
@@ -47,13 +47,26 @@ The application is live at: [https://courses.coolstuff.work](https://courses.coo
 ## Key Components
 
 ### Network Graph
-The interactive network graph visualizes course relationships using force-directed layout. Courses are represented as nodes and relationships as edges, allowing users to explore dependencies and connections.
+The graph shows how courses connect to departments and degrees. Its layout is computed during the build. Dragged nodes stay where you release them. Zoom, pan, and keyboard controls respond directly to input.
 
 ### Command Menu
-A powerful search interface that allows users to quickly find courses using fuzzy search. The command menu supports keyboard navigation and provides instant results.
+Open the search menu with Ctrl+K or Cmd+K. The menu shows local matches while loading the full-text index. It also works in browsers without WebMCP.
 
-### Course Details
-Detailed course information including title, code, description, prerequisites, and related courses. The interface is designed to be clean and easy to navigate.
+### WebMCP
+
+Open [the guide](https://courses.coolstuff.work/webmcp) to check browser support, edit examples, or copy the tool descriptions as Markdown. The page registers [these tools](src/lib/catalogue/tools.ts) in a compatible browser tab. The examples use the same handlers even when the browser lacks native WebMCP support.
+
+| Tool | Example input | Result |
+| --- | --- | --- |
+| `search_catalogue` | `{"query":"machine learning","limit":3}` | Course and degree summaries, links and totals. Omit the query to browse. |
+| `get_course` | `{"code":"IIE 4301"}` | Course record, credits, syllabus, and sources when available |
+| `get_degree` | `{"slug":"btech-cse"}` | Semester plan, credit requirements and elective pools |
+| `list_departments` | `{}` | Department names, slugs and course counts |
+| `get_department` | `{"slug":"cps","limit":2}` | A page of the department's original course records |
+
+Use `type` to choose `all`, `courses` or `degrees`. The `branch`, `department` and `tag` filters apply to courses. Search and department results accept `limit` (1 to 100, default 10) and `offset` (default 0).
+
+The former REST routes under `/api/v1` return 404. Requests to `/api-docs` redirect to `/webmcp`. Integrations need a browser with [WebMCP support](https://developer.chrome.com/docs/ai/webmcp/imperative-api) and an open catalogue tab. The site does not run a remote MCP server.
 
 ## Getting Started
 
@@ -80,9 +93,9 @@ bun run workers:test      # static build, tests and Wrangler dry run
 Cloudflare Workers Builds runs `bun run workers:build` and then `bun run workers:deploy` on pushes to `main`. The configuration in [wrangler.worker.jsonc](wrangler.worker.jsonc) serves [courses.coolstuff.work](https://courses.coolstuff.work). The separate Pages fallback uses `bun run pages:build` and [wrangler.jsonc](wrangler.jsonc).
 
 - The [build](scripts/static/build.ts) compiles the existing route components and StyleX styles to `out/public`. The course catalogue, degree pages, docs, project pages and map load as static documents. Navigation prefetches only on intent in supporting browsers. Content-addressed assets can be cached for a year. HTML revalidates.
-- [Graph layout](scripts/static/map/layout.ts) runs at build time. The first frame uses Canvas 2D. Accelerated browsers can switch to WebGL after that frame. Pointer interactions use a spatial grid. Dragging a node briefly resumes the simulation.
-- The keyboard menu shows local code, title and department matches while the API ranks full-text results. Ctrl+K or Cmd+K opens it from any page. User theme choices persist across pages.
-- Only `/api` and `/api/*` run the [Worker](scripts/static/worker.ts). The [ranked index](scripts/static/ranked/build.ts) is generated from the same records as the pages. It stays outside the public directory. Rebuild whenever data changes. Run `bun run workers:build --force` to bypass the content check. The layout cache in `.wrangler/layout-cache` is disposable.
+- [Graph layout](scripts/static/map/layout.ts) runs at build time. The first frame uses Canvas 2D. Accelerated browsers can switch to WebGL after that frame. Pointer interactions use a spatial grid. Only the build runs the layout simulation.
+- The keyboard menu and agent tools share a lazy, compressed [search index](scripts/static/ranked/build.ts). The browser downloads the index once per cache lifetime and ranks queries locally. Full degree and department records are separate static assets fetched as needed.
+- The deployment consists entirely of assets under `out/public`. Rebuild whenever data changes. Run `bun run workers:build --force` to bypass the content check. The layout cache in `.wrangler/layout-cache` is disposable.
 - The custom domain still rewrites homepage requests from older Next.js clients with the RSC header to `/index.rsc`. The static build returns HTML there so these clients can reload the page. New pages use ordinary links.
 - The static build includes the Instrument Sans subsets used by the original Next.js build, with their [OFL license](scripts/static/fonts/OFL.txt). It also serves Commit Mono, the vis-network license, and the existing small favicon.
 
@@ -100,7 +113,7 @@ Course data is stored in JSON files in the `branch-json/` directory. Each file r
 
 ### Inter-institute electives
 
-`branch-json/iie.json` combines historical MIT curriculum records with recent public elective-allocation listings and official library archive labels. Every IIE record includes `sources` (title, URL, and scope) and `notes` that distinguish historical syllabi, recent allocation evidence, archive labels, and related MAHE certificate courses. Sources are also displayed on the course page and included in the course API response.
+`branch-json/iie.json` combines historical MIT curriculum records with recent public elective-allocation listings and official library archive labels. Every IIE record includes `sources` (title, URL, and scope) and `notes` that distinguish historical syllabi, recent allocation evidence, archive labels, and related MAHE certificate courses. Sources are also displayed on the course page and returned by `get_course`.
 
 The official [2018–2022 Aeronautical course outline](https://cia.manipal.edu/content/dam/manipal/mu/mit/documents/B.Tech.%20Aeronautical-Structure.pdf#page=26) contains the historical inter-institute syllabi on PDF pages 26–28 (printed pages 285–287). Its credit structures describe that curriculum, not a guarantee of current credits or availability. Recent allocation evidence comes from the revision-pinned [VI and VII semester datasets](https://github.com/aaditagrawal/elective-cutoffs/tree/60b3c1186d4f93b27c2da8e57a3a994127bf913c/data). Allocation listings establish course codes and titles, not syllabi or credits.
 
@@ -110,7 +123,7 @@ Verified syllabi are stored as separate topic groups in the `syllabus` array rat
 
 Unknown credits remain `null`, missing syllabi remain empty, and data-quality `flags` identify incomplete or historical records. A single offering semester is left unknown where the evidence is limited to dated allocation lists or varies by year. Related certificate-course descriptions belong in `notes`, not the MIT `syllabus`; related books are not listed as prescribed `references` without evidence. In particular, historical Yoga (`IIE 4307`) and recent Yoga (`IIE 4324`) remain separate until an official equivalence is established. These records do not automatically change any degree's elective pool.
 
-Run `bun test src/lib/courses.test.ts` to check IIE catalogue and search integration. Run `bun scripts/generate-data.ts` if static JSON exports are needed; the application and API import the branch data directly.
+Run `bun test src/lib/courses.test.ts` to check IIE catalogue and search integration. Run `bun scripts/generate-data.ts` if static JSON exports are needed. The site and WebMCP tools use the same source records.
 
 ## Development Guidelines
 

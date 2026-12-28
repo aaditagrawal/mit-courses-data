@@ -1,7 +1,9 @@
 import { beforeAll, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { getAllCourses, getAllCourseSummaries } from "@/lib/courses";
-import { getAllDegreeSummaries } from "@/lib/degrees";
+import { getDegreeData, getAllDegreeSummaries } from "@/lib/degrees";
+import type { Directory } from "./data";
+import { getDepartmentBySlug, getDepartmentSummaries } from "@/lib/catalogue/search";
 import { unpack } from "./search/payload.js";
 import { RankedSearch } from "./ranked/engine";
 
@@ -25,7 +27,7 @@ test("every catalogue record is rendered and every internal document or asset li
     "index",
     "degree",
     "explore",
-    "api-docs",
+    "webmcp",
     "mini-projects",
     "project-work",
     "project-work-honours",
@@ -42,10 +44,14 @@ test("every catalogue record is rendered and every internal document or asset li
     expect(content).toContain('id="palette"');
     expect(content).toContain("data-toggle-theme");
     expect(content).toContain("<h1");
+    if (file !== "webmcp.html") expect(content).not.toContain("#webmcp-guide");
     expect(content).not.toContain("/_next/");
+    expect(content).not.toMatch(
+      /@(?:view-transition|keyframes)\b|(?:[;{]|^)\s*(?:transition|animation)(?:-[a-z-]+)?:/,
+    );
     for (const [, href] of content.matchAll(/(?:href|src|data-index)="(\/[^"]*)"/g)) {
       const path = decodeURIComponent(href.split(/[?#]/)[0].slice(1));
-      if (path.startsWith("api/")) continue;
+      expect(path.startsWith("api/")).toBe(false);
       if (!path || files.has(path + ".html")) continue;
       referenced.add(path);
       if (!files.has(path)) missing.add(file + " -> " + path);
@@ -54,7 +60,16 @@ test("every catalogue record is rendered and every internal document or asset li
       referenced.add(asset);
   }
   expect([...missing]).toEqual([]);
-  for (const asset of referenced) expect(files.has(asset)).toBe(true);
+  // Follow the script and directory references, including lazy catalogue assets.
+  for (const asset of referenced) {
+    expect(files.has(asset)).toBe(true);
+    if (asset.endsWith(".js") || asset.startsWith("assets/directory.")) {
+      const text = read(asset);
+      expect(text).not.toContain("/api/v1");
+      for (const [, child] of text.matchAll(/(assets\/[a-z0-9-]+\.[\da-f]+\.\w+)/g))
+        referenced.add(child);
+    }
+  }
   // A stale fingerprint keeps an old asset in visitors' caches. Test the body
   // and its presence in the page, independent of how many digits the name has.
   for (const name of readdirSync(root + "/assets")) {
@@ -69,18 +84,37 @@ test("every catalogue record is rendered and every internal document or asset li
   expect(read("explore.html")).not.toContain("vis-network/standalone");
   expect(read("course/404.html")).toContain("Subject Data Not Properly Published");
   expect(read("404.html")).toContain("Page Not Found");
-  expect(read("api-docs.html")).toContain("Copy as Markdown");
-  expect(files.has("index.bin")).toBe(false);
+  expect(read("webmcp.html")).toContain("Copy as Markdown");
+  expect(read("_redirects")).toContain("/api-docs /webmcp 301");
+  expect([...files].some((file) => file.startsWith("api/"))).toBe(false);
+  expect(read("index.html")).toContain('href="/webmcp"');
+  expect(read("index.html")).not.toContain("/api-docs");
 }, 20000);
 
 test("the static site and both search indexes share the canonical records", async () => {
   const home = read("index.html");
   const index = home.match(/data-index="\/([^"]+)"/)![1];
   expect(unpack(JSON.parse(read(index)))).toEqual({ courses: getAllCourseSummaries(), degrees });
-  const engine = new RankedSearch(await Bun.file("out/index.bin").arrayBuffer());
+  const assets = readdirSync(root + "/assets");
+  const directory: Directory = JSON.parse(
+    read("assets/" + assets.find((f) => f.startsWith("directory."))),
+  );
+  expect(
+    directory.departments.map(({ slug, name, courseCount }) => ({ slug, name, courseCount })),
+  ).toEqual(getDepartmentSummaries());
+  for (const { slug, file } of directory.departments)
+    expect(JSON.parse(read(file))).toEqual(getDepartmentBySlug(slug));
+  expect(directory.degrees.map((d) => d.slug)).toEqual(degrees.map((d) => d.slug));
+  for (const { slug, file } of directory.degrees)
+    expect(JSON.parse(read(file))).toEqual(getDegreeData(slug));
+  const compressed = readFileSync(
+    root + "/assets/" + assets.find((f) => f.startsWith("catalogue.")),
+  );
+  const engine = new RankedSearch(Bun.gunzipSync(compressed).slice().buffer);
   expect(engine.size).toBe(catalog.length);
   for (const [i, course] of catalog.entries()) {
     expect(engine.course(i)).toEqual(course);
+    expect(engine.findCourse(course.code.toLowerCase().replaceAll(" ", ""))).toEqual(course);
     const html = read("course/" + course.code + ".html");
     expect(html).toContain(course.code);
     expect(html).not.toContain("noindex");

@@ -1,4 +1,4 @@
-// The Worker build needs only static assets and the ranked index. A repeat
+// The whole deployment is a single tree of static assets. A repeat
 // invocation can skip importing React, Babel, and the graph simulator entirely.
 import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,7 +27,7 @@ const inputs = () =>
     "stylex.config.cjs",
     ...["src", "scripts/static", "branch-json", "degree-json", "public"].flatMap(files),
   ]);
-const outputs = () => fingerprint(["out/index.bin", ...files("out/public")]);
+const outputs = () => fingerprint(files("out/public"));
 const source = inputs();
 function current() {
   if (process.argv.includes("--force") || !existsSync(stamp)) return false;

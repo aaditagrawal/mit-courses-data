@@ -1,6 +1,5 @@
-// Ranked search with the original API's exact results, served from the prebuilt index.bin. No imports from the platform:
-// give it the index bytes built by buildIndex().
-import { parseLimit, parseOffset, parseSearchType } from "@/lib/api/params";
+// The catalogue is built once. The browser decodes individual course records on demand.
+import { courseKey } from "@/lib/catalogue/model";
 import {
   COURSE_BOOST,
   DEGREE_BOOST,
@@ -68,10 +67,8 @@ interface CachedPage {
   limit: number;
   offset: number;
   items: { courses: Course[]; degrees: Degree[] } | null;
-  body: Uint8Array<ArrayBuffer> | null;
   courses: Pick;
   degrees: Pick;
-  cached: boolean;
 }
 interface Entry {
   pages: CachedPage[];
@@ -92,15 +89,12 @@ const ASCII = new Uint8Array(128);
 for (let i = 48; i < 123; i++) if (i < 58 || i > 96 || (i > 64 && i < 91)) ASCII[i] = 2;
 for (let i = 0; i < ASCII_SEPARATORS.length; i++) ASCII[ASCII_SEPARATORS.charCodeAt(i)] = 1;
 const NONE: Pick = { docs: new Uint16Array(0), count: 0, total: 0 };
-const encoder = new TextEncoder();
 
 export class RankedSearch {
   readonly size: number;
   private readonly bytes: Uint8Array;
   private readonly courseOff: Uint32Array;
-  private readonly degreeOff: Uint32Array;
   private readonly courseAt: number;
-  private readonly degreeAt: number;
   private readonly index: TextIndex;
   private readonly degreeIndex: TextIndex;
   private readonly s: Strings;
@@ -153,7 +147,6 @@ export class RankedSearch {
 
   private readonly limits: Limits;
   private readonly entries: Generations<Entry>;
-  private readonly raw: Generations<Uint8Array<ArrayBuffer>>;
   /** Containment tiers of short fragments ("co", "ing") that sit in thousands of places. 1.2 KB each. */
   private readonly rows = new Generations<Uint8Array>(128, Infinity);
   private readonly masks = new Generations<Uint8Array>(64, 1 << 20);
@@ -162,10 +155,9 @@ export class RankedSearch {
   constructor(buffer: ArrayBuffer, limits: Partial<Limits> = {}) {
     this.limits = { ...DEFAULT_LIMITS, ...limits };
     this.entries = new Generations(this.limits.entries, this.limits.bytes, weigh);
-    this.raw = new Generations(this.limits.entries, this.limits.bytes, (b) => b.length);
     const head = new Uint32Array(buffer, 0, 4 + SECTIONS.length * 2);
     if (head[0] !== MAGIC || head[1] !== VERSION || head[3] !== SECTIONS.length)
-      throw new Error("index.bin does not match this engine; run build.ts");
+      throw new Error("Catalogue format mismatch. Reload this page to update search.");
     const N = (this.size = head[2]);
     const at = (s: Section) => head[4 + SECTIONS.indexOf(s) * 2],
       len = (s: Section) => head[5 + SECTIONS.indexOf(s) * 2];
@@ -175,9 +167,7 @@ export class RankedSearch {
       f64 = (s: Section) => new Float64Array(buffer, at(s), len(s) >> 3);
     this.bytes = new Uint8Array(buffer);
     this.courseOff = u32("courseOff");
-    this.degreeOff = u32("degreeOff");
     this.courseAt = at("courseJson");
-    this.degreeAt = at("degreeJson");
     this.index = new TextIndex({
       codes: u8("cTermCodes"),
       lens: u8("cTermLen"),
@@ -267,39 +257,8 @@ export class RankedSearch {
     };
   }
 
-  /** The complete /api/v1/search response body as UTF-8 JSON. Shared with the cache: do not write to it. */
-  body(o: SearchOptions): Uint8Array<ArrayBuffer> {
-    const page = this.page(o);
-    if (page.body) return page.body;
-    const body = this.serialise(page, o.q ?? null);
-    if (page.cached) this.entries.charge(body.length);
-    return (page.body = body);
-  }
-
-  /** Same, from the raw query string ("q=...&limit=..."), with the route's parameter rules. */
-  bodyFor(queryString: string): Uint8Array<ArrayBuffer> {
-    const hit = this.raw.get(queryString);
-    if (hit) return hit;
-    // URLSearchParams drops one leading question mark, so it gets its own: in "/search??q=a" the key is "?q"
-    const p = new URLSearchParams("?" + queryString),
-      type = p.get("type");
-    const body = this.body({
-      q: p.get("q") ?? undefined,
-      type: parseSearchType(type),
-      department: p.get("department") ?? undefined,
-      branch: p.get("branch") ?? undefined,
-      tag: p.get("tag") ?? undefined,
-      limit: parseLimit(p.get("limit")),
-      offset: parseOffset(p.get("offset")),
-    });
-    if (queryString.length <= this.limits.keyLength) this.raw.set(queryString, body, body.length);
-    return body;
-  }
-
-  /** Drops answers only. Filters, common words and parsed courses stay: the state of a busy process that gets a new query. */
   forgetAnswers(): void {
     this.entries.clear();
-    this.raw.clear();
     this.unnamed = null;
   }
   /** Drops everything derived from earlier queries, except parsed courses. */
@@ -334,6 +293,12 @@ export class RankedSearch {
     return this.entries.size;
   }
 
+  private courseIds?: Map<string, number>;
+  findCourse(code: string): Course | undefined {
+    this.courseIds ??= new Map(this.codes.map((value, i) => [courseKey(value), i]));
+    const id = this.courseIds.get(courseKey(code));
+    return id === undefined ? undefined : this.course(id);
+  }
   course(i: number): Course {
     return (this.courses[i] ??= this.parse(i));
   }
@@ -407,10 +372,8 @@ export class RankedSearch {
       limit,
       offset,
       items: null,
-      body: null,
       courses,
       degrees,
-      cached,
     };
     if (cached) {
       if (entry.pages.length < PAGES_PER_QUERY) entry.pages.push(page);
@@ -436,70 +399,6 @@ export class RankedSearch {
     }
     for (let i = 0; i < d.count; i++) degrees.push(this.degrees[d.docs[i]]);
     return { courses, degrees };
-  }
-
-  private serialise(page: CachedPage, query: string | null): Uint8Array<ArrayBuffer> {
-    const c = page.courses,
-      d = page.degrees,
-      { bytes, courseOff, degreeOff, courseAt, degreeAt } = this;
-    const echo = JSON.stringify(query),
-      type = JSON.stringify(page.type);
-    const a = '{"data":{"type":' + type + ',"query":' + echo + ',"courses":{"data":[';
-    const b = '],"total":' + c.total + ',"query":' + echo + '},"degrees":{"data":[';
-    const z =
-      '],"total":' +
-      d.total +
-      ',"query":' +
-      echo +
-      '}},"meta":{"count":' +
-      (c.count + d.count) +
-      ',"coursesTotal":' +
-      c.total +
-      ',"degreesTotal":' +
-      d.total +
-      "}}";
-    let size = Math.max(0, c.count - 1) + Math.max(0, d.count - 1);
-    for (let i = 0; i < c.count; i++) {
-      const x = c.docs[i];
-      size += x === MISSING ? 4 : courseOff[x + 1] - courseOff[x];
-    }
-    for (let i = 0; i < d.count; i++) {
-      const x = d.docs[i];
-      size += degreeOff[x + 1] - degreeOff[x];
-    }
-    const plain = isAscii(echo) && isAscii(type),
-      ea = plain ? null : encoder.encode(a),
-      eb = plain ? null : encoder.encode(b),
-      ez = plain ? null : encoder.encode(z);
-    const out = new Uint8Array(size + (ea ?? a).length + (eb ?? b).length + (ez ?? z).length);
-    let at = ea ? (out.set(ea), ea.length) : putAscii(out, 0, a);
-    for (let i = 0; i < c.count; i++) {
-      if (i) out[at++] = 44;
-      const x = c.docs[i];
-      if (x === MISSING) {
-        at = putAscii(out, at, "null");
-        continue;
-      }
-      const from = courseAt + courseOff[x],
-        to = courseAt + courseOff[x + 1];
-      out.set(bytes.subarray(from, to), at);
-      at += to - from;
-    }
-    if (eb) {
-      out.set(eb, at);
-      at += eb.length;
-    } else at = putAscii(out, at, b);
-    for (let i = 0; i < d.count; i++) {
-      if (i) out[at++] = 44;
-      const x = d.docs[i],
-        from = degreeAt + degreeOff[x],
-        to = degreeAt + degreeOff[x + 1];
-      out.set(bytes.subarray(from, to), at);
-      at += to - from;
-    }
-    if (ez) out.set(ez, at);
-    else putAscii(out, at, z);
-    return out;
   }
 
   /* ------------------------------------------------------------------ filters */
@@ -1237,12 +1136,9 @@ export class RankedSearch {
 /* -------------------------------------------------------------------- helpers */
 
 const KEPT_WORDS = 24;
-/** What page() and body() charged for a cached query. */
+/** What page() charged for a cached query. */
 const weigh = (e: Entry) =>
-  e.pages.reduce(
-    (n, p) => n + 300 + 10 * p.courses.count + (p.body?.length ?? 0),
-    200 + (e.order?.byteLength ?? 0),
-  );
+  e.pages.reduce((n, p) => n + 300 + 10 * p.courses.count, 200 + (e.order?.byteLength ?? 0));
 /** Empties a slot, or forgets that it holds a word. */
 function wipe(x: WordScores): void {
   if (x.count > 200) x.score.fill(0);
@@ -1440,13 +1336,4 @@ function swap(docs: Uint16Array, score: Float64Array, a: number, b: number): voi
   docs[a] = docs[b];
   score[b] = s;
   docs[b] = d;
-}
-
-function isAscii(s: string): boolean {
-  for (let i = 0; i < s.length; i++) if (s.charCodeAt(i) > 127) return false;
-  return true;
-}
-function putAscii(out: Uint8Array, at: number, s: string): number {
-  for (let i = 0; i < s.length; i++) out[at + i] = s.charCodeAt(i);
-  return at + s.length;
 }

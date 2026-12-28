@@ -1,7 +1,7 @@
 /* Static component styles compiled by StyleX. Grouped media negation preserves
  * exact breakpoint intervals. Explicit null longhands let a shared p/m override
  * replace an earlier axis style, matching the original class composition.
- * Retained --tw-* properties belong to the preserved reset/animation contract. */
+ * Retained --tw-* properties belong to the preserved reset. */
 import * as stylex from "@stylexjs/stylex";
 
 export const styles = stylex.create({
@@ -25,9 +25,6 @@ export const styles = stylex.create({
       "default": "calc(var(--spacing) * 3)",
       "@media (min-width:40rem)": "calc(var(--spacing) * 4)"
     },
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -48,9 +45,6 @@ export const styles = stylex.create({
       "default": "calc(var(--spacing) * 3)",
       "@media (min-width:40rem)": "calc(var(--spacing) * 4)"
     },
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -143,17 +137,11 @@ export const styles = stylex.create({
     "display": "flex",
     "alignItems": "center",
     "gap": "calc(var(--spacing) * 2)",
-    "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "color": "var(--muted-foreground)"
   },
   "appCourseCodePageStyle8": {
     "height": "calc(var(--spacing) * 4)",
-    "width": "calc(var(--spacing) * 4)",
-    "transitionProperty": "transform,translate,scale,rotate",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "width": "calc(var(--spacing) * 4)"
   },
   "appCourseCodePageStyle9": {
     "fontFamily": "Commit Mono,ui-monospace,monospace",
@@ -185,18 +173,7 @@ export const styles = stylex.create({
     "paddingBottom": {
       "default": "calc(var(--spacing) * 8)",
       "@media (min-width:40rem)": "calc(var(--spacing) * 12)"
-    },
-    "--tw-duration": ".5s",
-    "transitionDuration": ".5s",
-    "--tw-enter-translate-y": "calc(.1*100%)",
-    "--tw-enter-opacity": "0",
-    "animationName": "enter",
-    "animationDuration": "var(--tw-animation-duration,var(--tw-duration,.15s))",
-    "animationTimingFunction": "var(--tw-ease,ease)",
-    "animationDelay": "var(--tw-animation-delay,0s)",
-    "animationIterationCount": "var(--tw-animation-iteration-count,1)",
-    "animationDirection": "var(--tw-animation-direction,normal)",
-    "animationFillMode": "var(--tw-animation-fill-mode,none)"
+    }
   },
   "appCourseCodePageStyle12": {},
   "appCourseCodePageStyle13": {
@@ -335,10 +312,7 @@ export const styles = stylex.create({
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--leading-relaxed)",
     "--tw-leading": "var(--leading-relaxed)",
-    "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "color": "var(--muted-foreground)"
   },
   "appCourseCodePageStyle28": {
     "marginTop": "var(--spacing)",
@@ -377,9 +351,6 @@ export const styles = stylex.create({
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null,
     "paddingInline": null,
     "paddingBlock": null,
@@ -495,9 +466,6 @@ export const styles = stylex.create({
     "--tw-font-weight": "var(--font-weight-medium)",
     "fontWeight": "var(--font-weight-medium)",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "appDegreeSlugPageStyle5": {
@@ -801,11 +769,7 @@ export const styles = stylex.create({
     "display": "grid",
     "gap": "calc(var(--spacing) * 4)"
   },
-  "appDegreeSlugPageStyle42": {
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
-  },
+  "appDegreeSlugPageStyle42": {},
   "appDegreeSlugPageStyle43": {
     "borderRightStyle": "var(--tw-border-style)",
     "borderRightWidth": "1px",
@@ -949,9 +913,6 @@ export const styles = stylex.create({
     },
     "padding": "calc(var(--spacing) * 4)",
     "textAlign": "left",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -991,9 +952,6 @@ export const styles = stylex.create({
     "borderRadius": "calc(var(--radius) - 2px)",
     "padding": "var(--spacing)",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -1007,19 +965,12 @@ export const styles = stylex.create({
   },
   "appDegreeSlugPageStyle78": {
     "height": "calc(var(--spacing) * 4)",
-    "width": "calc(var(--spacing) * 4)",
-    "transitionProperty": "transform,translate,scale,rotate",
-    "transitionTimingFunction": "var(--ease-out)",
-    "transitionDuration": ".2s",
-    "--tw-duration": ".2s",
-    "--tw-ease": "var(--ease-out)"
+    "width": "calc(var(--spacing) * 4)"
   },
   "appDegreeSlugPageStyle79": {
     "borderTopStyle": "var(--tw-border-style)",
     "borderTopWidth": "1px",
-    "borderColor": "var(--border)",
-    "--tw-duration": ".2s",
-    "transitionDuration": ".2s"
+    "borderColor": "var(--border)"
   },
   "appDegreeSlugPageStyle80": {
     "backgroundColor": "var(--background)",
@@ -1041,9 +992,6 @@ export const styles = stylex.create({
     "justifyContent": "space-between",
     "borderRadius": ".25rem",
     "padding": "calc(var(--spacing) * 2)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -1119,9 +1067,6 @@ export const styles = stylex.create({
     "justifyContent": "space-between",
     "borderRadius": ".25rem",
     "padding": "calc(var(--spacing) * 2)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -1162,9 +1107,6 @@ export const styles = stylex.create({
     "letterSpacing": "var(--tracking-wider)",
     "color": "var(--muted-foreground)",
     "textTransform": "uppercase",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "appDegreePageStyle6": {
@@ -1231,10 +1173,6 @@ export const styles = stylex.create({
     "borderWidth": "1px",
     "backgroundColor": "var(--card)",
     "padding": "calc(var(--spacing) * 6)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": ".3s",
-    "--tw-duration": ".3s",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -1255,10 +1193,7 @@ export const styles = stylex.create({
     "--tw-leading": "var(--leading-tight)",
     "--tw-font-weight": "var(--font-weight-bold)",
     "fontWeight": "var(--font-weight-bold)",
-    "color": "var(--foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "color": "var(--foreground)"
   },
   "appDegreePageStyle14": {
     "fontSize": "var(--text-xs)",
@@ -1285,18 +1220,11 @@ export const styles = stylex.create({
     },
     "--tw-leading": null
   },
-  "appDegreePageStyle16": {
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
-  },
+  "appDegreePageStyle16": {},
   "appDegreePageStyle17": {
     "height": "calc(var(--spacing) * 4)",
     "width": "calc(var(--spacing) * 4)",
-    "transform": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)",
-    "transitionProperty": "transform,translate,scale,rotate",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "transform": "var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)"
   },
   "appDegreePageStyle18": {
     "gridColumn": "1/-1",
@@ -1356,9 +1284,6 @@ export const styles = stylex.create({
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "appExplorePageStyle6": {
@@ -1517,18 +1442,7 @@ export const styles = stylex.create({
   "appNotFoundStyle2": {
     "width": "100%",
     "maxWidth": "var(--container-md)",
-    "textAlign": "center",
-    "--tw-duration": ".5s",
-    "transitionDuration": ".5s",
-    "--tw-enter-translate-y": "calc(.1*100%)",
-    "--tw-enter-opacity": "0",
-    "animationName": "enter",
-    "animationDuration": "var(--tw-animation-duration,var(--tw-duration,.15s))",
-    "animationTimingFunction": "var(--tw-ease,ease)",
-    "animationDelay": "var(--tw-animation-delay,0s)",
-    "animationIterationCount": "var(--tw-animation-iteration-count,1)",
-    "animationDirection": "var(--tw-animation-direction,normal)",
-    "animationFillMode": "var(--tw-animation-fill-mode,none)"
+    "textAlign": "center"
   },
   "appNotFoundStyle3": {
     "display": "flex",
@@ -1629,10 +1543,6 @@ export const styles = stylex.create({
     "fontSize": "var(--text-xs)",
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": ".3s",
-    "--tw-duration": ".3s",
     "--tw-leading": null
   },
   "appNotFoundStyle17": {
@@ -1658,10 +1568,6 @@ export const styles = stylex.create({
       "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
     },
     "color": "var(--foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": ".3s",
-    "--tw-duration": ".3s",
     "paddingInline": null,
     "paddingBlock": null,
     "paddingTop": null,
@@ -1684,19 +1590,7 @@ export const styles = stylex.create({
       "default": "calc(var(--spacing) * 6)",
       "@media (min-width:40rem)": "calc(var(--spacing) * 8)"
     },
-    "textAlign": "center",
-    "--tw-duration": ".7s",
-    "transitionDuration": ".7s",
-    "--tw-enter-translate-y": "calc(.05*100%)",
-    "--tw-enter-opacity": "0",
-    "--tw-enter-scale": "0",
-    "animationName": "enter",
-    "animationDuration": "var(--tw-animation-duration,var(--tw-duration,.15s))",
-    "animationTimingFunction": "var(--tw-ease,ease)",
-    "animationDelay": "var(--tw-animation-delay,0s)",
-    "animationIterationCount": "var(--tw-animation-iteration-count,1)",
-    "animationDirection": "var(--tw-animation-direction,normal)",
-    "animationFillMode": "var(--tw-animation-fill-mode,none)"
+    "textAlign": "center"
   },
   "appPageStyle4": {
     "--tw-gradient-position": "to bottom right in oklab",
@@ -1786,23 +1680,13 @@ export const styles = stylex.create({
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": ".3s",
-    "--tw-duration": ".3s",
     "--tw-leading": null
   },
   "appPageStyle12": {
-    "opacity": ".6",
-    "transitionProperty": "opacity",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "opacity": ".6"
   },
   "appPageStyle13": {
-    "opacity": "0",
-    "transitionProperty": "opacity",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "opacity": "0"
   },
   "appPageStyle20": {
     "marginTop": "calc(var(--spacing) * 12)"
@@ -1862,9 +1746,6 @@ export const styles = stylex.create({
     "paddingBlock": "calc(var(--spacing) * 2)",
     "fontSize": "var(--text-xs)",
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "appPageStyle25": {
@@ -1874,10 +1755,7 @@ export const styles = stylex.create({
     "--tw-leading": null
   },
   "appPageStyle26": {
-    "color": "var(--foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "color": "var(--foreground)"
   },
   "appPageStyle27": {
     "marginInline": "calc(var(--spacing) * 2)",
@@ -1950,9 +1828,6 @@ export const styles = stylex.create({
     "fontSize": "var(--text-xs)",
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "componentsApiDocsPageStyle5": {
@@ -2155,9 +2030,6 @@ export const styles = stylex.create({
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
     "wordBreak": "break-all",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "componentsApiDocsPageStyle39": {
@@ -2274,9 +2146,6 @@ export const styles = stylex.create({
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "color": "var(--muted-foreground)",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "componentsCommandMenuStyle17": {
@@ -2314,14 +2183,7 @@ export const styles = stylex.create({
   "componentsCoursePageClientStyle6": {
     "height": "calc(var(--spacing) * 8)",
     "width": "calc(var(--spacing) * 8)",
-    "color": "var(--muted-foreground)",
-    "animationName": "var(--animate-spin)",
-    "animationDuration": "var(--tw-animation-duration,var(--tw-duration,.15s))",
-    "animationTimingFunction": "var(--tw-ease,ease)",
-    "animationDelay": "var(--tw-animation-delay,0s)",
-    "animationIterationCount": "var(--tw-animation-iteration-count,1)",
-    "animationDirection": "var(--tw-animation-direction,normal)",
-    "animationFillMode": "var(--tw-animation-fill-mode,none)"
+    "color": "var(--muted-foreground)"
   },
   "componentsCoursePageClientStyle12": {
     "marginInline": "auto",
@@ -2383,11 +2245,7 @@ export const styles = stylex.create({
     "display": "flex",
     "alignItems": "center",
     "justifyContent": "center",
-    "opacity": "0",
-    "transitionProperty": "opacity",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": ".5s",
-    "--tw-duration": ".5s"
+    "opacity": "0"
   },
   "componentsNetworkGraphStyle5": {
     "position": "absolute",
@@ -2465,10 +2323,7 @@ export const styles = stylex.create({
     "--tw-scale-y": "100%",
     "--tw-scale-z": "100%",
     "scale": "var(--tw-scale-x) var(--tw-scale-y)",
-    "rotate": "none",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "rotate": "none"
   },
   "componentsModeToggleStyle2": {
     "position": "absolute",
@@ -2478,10 +2333,7 @@ export const styles = stylex.create({
     "--tw-scale-y": "0%",
     "--tw-scale-z": "0%",
     "scale": "var(--tw-scale-x) var(--tw-scale-y)",
-    "rotate": "90deg",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "rotate": "90deg"
   },
   "componentsModeToggleStyle3": {
     "clipPath": "inset(50%)",
@@ -2537,9 +2389,6 @@ export const styles = stylex.create({
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "color": "var(--primary-foreground)",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "badgevariantsecondary": {
@@ -2565,9 +2414,6 @@ export const styles = stylex.create({
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "color": "var(--secondary-foreground)",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "badgevariantdestructive": {
@@ -2593,9 +2439,6 @@ export const styles = stylex.create({
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "color": "var(--color-white)",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "badgevariantoutline": {
@@ -2619,9 +2462,6 @@ export const styles = stylex.create({
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "color": "var(--foreground)",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "badgeBase": {
@@ -2644,9 +2484,6 @@ export const styles = stylex.create({
     "fontWeight": "var(--font-weight-medium)",
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-leading": null
   },
   "buttonvariantdefault": {
@@ -2663,9 +2500,6 @@ export const styles = stylex.create({
     "fontWeight": "var(--font-weight-medium)",
     "whiteSpace": "nowrap",
     "color": "var(--primary-foreground)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -2684,9 +2518,6 @@ export const styles = stylex.create({
     "fontWeight": "var(--font-weight-medium)",
     "whiteSpace": "nowrap",
     "color": "var(--color-white)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -2708,9 +2539,6 @@ export const styles = stylex.create({
     "whiteSpace": "nowrap",
     "--tw-shadow": "0 1px 2px 0 var(--tw-shadow-color,#0000000d)",
     "boxShadow": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -2729,9 +2557,6 @@ export const styles = stylex.create({
     "fontWeight": "var(--font-weight-medium)",
     "whiteSpace": "nowrap",
     "color": "var(--secondary-foreground)",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -2748,9 +2573,6 @@ export const styles = stylex.create({
     "--tw-font-weight": "var(--font-weight-medium)",
     "fontWeight": "var(--font-weight-medium)",
     "whiteSpace": "nowrap",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -2769,9 +2591,6 @@ export const styles = stylex.create({
     "whiteSpace": "nowrap",
     "color": "var(--primary)",
     "textUnderlineOffset": "4px",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -2816,9 +2635,6 @@ export const styles = stylex.create({
     "--tw-font-weight": "var(--font-weight-medium)",
     "fontWeight": "var(--font-weight-medium)",
     "whiteSpace": "nowrap",
-    "transitionProperty": "all",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -3025,8 +2841,6 @@ export const styles = stylex.create({
     "padding": "calc(var(--spacing) * 6)",
     "--tw-shadow": "0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a)",
     "boxShadow": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)",
-    "--tw-duration": ".2s",
-    "transitionDuration": ".2s",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "paddingInline": null,
@@ -3046,10 +2860,7 @@ export const styles = stylex.create({
     "right": "calc(var(--spacing) * 4)",
     "borderRadius": "var(--radius-xs)",
     "opacity": ".7",
-    "--tw-ring-offset-color": "var(--background)",
-    "transitionProperty": "opacity",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))"
+    "--tw-ring-offset-color": "var(--background)"
   },
   "componentsUiDialogStyle5": {
     "display": "flex",
@@ -3100,9 +2911,6 @@ export const styles = stylex.create({
     },
     "--tw-shadow": "0 1px 2px 0 var(--tw-shadow-color,#0000000d)",
     "boxShadow": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
     "--tw-leading": null
@@ -3116,9 +2924,6 @@ export const styles = stylex.create({
     "borderLeftWidth": "1px",
     "borderLeftColor": "#0000",
     "padding": "1px",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "WebkitUserSelect": "none",
     "userSelect": "none",
     "paddingInline": null,
@@ -3141,9 +2946,6 @@ export const styles = stylex.create({
     "borderTopWidth": "1px",
     "borderTopColor": "#0000",
     "padding": "1px",
-    "transitionProperty": "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "WebkitUserSelect": "none",
     "userSelect": "none",
     "paddingInline": null,
@@ -3164,9 +2966,6 @@ export const styles = stylex.create({
     "width": "100%",
     "height": "100%",
     "borderRadius": "inherit",
-    "transitionProperty": "color,box-shadow",
-    "transitionTimingFunction": "var(--tw-ease,var(--default-transition-timing-function))",
-    "transitionDuration": "var(--tw-duration,var(--default-transition-duration))",
     "--tw-outline-style": "none",
     "outlineStyle": "none"
   },

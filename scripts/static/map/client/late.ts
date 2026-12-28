@@ -1,6 +1,5 @@
-// Fetched after the first frame: the WebGL renderer, tooltip text and the force simulation that answers a node drag.
+// Fetched after the first frame: the WebGL renderer and tooltip text.
 import { DEPARTMENTS, DEPT, DEGREES, TITLES } from "virtual:late";
-import { createPhysics } from "../physics";
 import { createGL } from "./gl";
 import type { Scene } from "./types";
 const lines = (t: string) => t.split("\n").map((q) => q.replaceAll("\r", "\n"));
@@ -22,6 +21,5 @@ export function createLate(s: Scene) {
         : `${degrees[i - first]}\n${count} courses`;
     },
     webgl: (c: HTMLCanvasElement) => createGL(c, s),
-    physics: () => createPhysics(s.n, s.x, s.y, s.r, s.from, s.to),
   };
 }

@@ -74,10 +74,13 @@ export async function bundle(
     format: "esm",
     plugins: [
       {
-        name: "graph-data",
+        name: "build-data",
         setup(b) {
-          b.onResolve({ filter: /^virtual:/ }, (args) => ({ path: args.path, namespace: "graph" }));
-          b.onLoad({ filter: /.*/, namespace: "graph" }, () => ({
+          b.onResolve({ filter: /^virtual:/ }, (args) => ({
+            path: args.path,
+            namespace: "constants",
+          }));
+          b.onLoad({ filter: /.*/, namespace: "constants" }, () => ({
             contents: Object.entries(constants)
               .map(([key, value]) => "export const " + key + "=" + JSON.stringify(value))
               .join("\n"),

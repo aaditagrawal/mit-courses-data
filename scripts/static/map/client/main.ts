@@ -19,10 +19,7 @@ let canvas = frame.querySelector("canvas")!,
 const v: View = { k: 1, x: 0, y: 0, w: 0, h: 0, dpr: 1 };
 let queued = false,
   zooming = 0,
-  dragging = false,
-  sim: ReturnType<ReturnType<typeof createLate>["physics"]> | undefined,
-  live = false,
-  calm = 0;
+  dragging = false;
 const selected = new Uint8Array(n),
   chosen = new Uint8Array(m);
 let hoverNode = -1,
@@ -49,67 +46,17 @@ const draw = () => {
     swap(next.canvas, next.renderer);
     next = undefined;
   }
-  renderer.draw(v, dragging || !!zooming, !!zooming || dragging || live);
+  renderer.draw(v, dragging || !!zooming, !!zooming || dragging);
 };
 const request = () => {
   if (!queued) {
     queued = true;
-    requestAnimationFrame(tick);
+    requestAnimationFrame(() => {
+      queued = false;
+      draw();
+    });
   }
 };
-const keys = new Set<string>();
-function tick() {
-  queued = false;
-  for (const k of keys) {
-    if (k === "u") v.y += 10;
-    else if (k === "d") v.y -= 10;
-    else if (k === "l") v.x += 10;
-    else if (k === "r") v.x -= 10;
-    else zoom(v.k * (k === "+" ? 1.02 : 1 / 1.02), v.w / 2, v.h / 2);
-  }
-  if (live) step();
-  if (keys.size || live) request();
-  draw();
-}
-// The original keeps simulating for ever and never comes to rest. Here it runs while a node is held, then for
-// SETTLE more ticks, the last FADE of them at falling speed.
-const SETTLE = 600,
-  FADE = 120;
-let double = false;
-function step() {
-  const once = () => {
-      if (!calm) return;
-      const f = drag.nodes?.length ? 1 : Math.min(1, --calm / FADE);
-      if (sim!.tick(f) < 0.1) calm = 0;
-    },
-    t = performance.now();
-  once();
-  if (double || performance.now() - t < 6.67) {
-    double = true;
-    once();
-  }
-  hits.moved();
-  renderer.nodes();
-  if (!calm) {
-    live = false;
-    request();
-  }
-}
-async function simulate() {
-  calm = SETTLE + FADE;
-  const l = sim ? undefined : await more().catch(() => undefined),
-    q = (sim ??= l?.physics());
-  if (!q) return;
-  q.fixed.fill(0);
-  for (const d of drag.nodes ?? []) q.fixed[d.i] = 1;
-  if (!live) {
-    live = true;
-    double = false;
-    q.vx.fill(0);
-    q.vy.fill(0);
-  }
-  request();
-}
 
 // --- view ---------------------------------------------------------------------------------------------------------
 function zoom(k: number, px: number, py: number) {
@@ -181,10 +128,9 @@ function marks() {
 }
 function hover(px: number, py: number) {
   const node = nodeAt(px, py),
-    edge = node < 0 ? hits.edge(X(px), Y(py), live) : -1;
+    edge = node < 0 ? hits.edge(X(px), Y(py)) : -1;
   if (node === hoverNode && edge === hoverEdge) return;
-  if (hoverNode >= 0 && node !== hoverNode) holder.style.cursor = "grab";
-  if (node >= 0 && node !== hoverNode) holder.style.cursor = "pointer";
+  if (!drag.on) holder.style.cursor = node >= 0 ? "pointer" : "grab";
   hoverNode = node;
   hoverEdge = edge;
   marks();
@@ -199,7 +145,7 @@ const choose = (i: number) => {
   };
 function click(px: number, py: number) {
   const i = nodeAt(px, py),
-    e = i < 0 ? hits.edge(X(px), Y(py), live) : -1;
+    e = i < 0 ? hits.edge(X(px), Y(py)) : -1;
   clear();
   if (i >= 0) choose(i);
   else if (e >= 0) chosen[e] = 1;
@@ -338,7 +284,6 @@ function shift(e: PointerEvent) {
     }
     hits.moved();
     renderer.nodes();
-    if (sim && !live) void simulate();
     request();
   } else {
     v.x = drag.x + p[0] - drag.sx;
@@ -372,7 +317,6 @@ function begin(box: boolean, p: [number, number]) {
     selected.forEach((on, j) => {
       if (on) drag.nodes!.push({ i: j, x: x[j], y: y[j] });
     });
-    void simulate();
   }
   dragging = true;
   holder.style.cursor = "grabbing";
@@ -389,11 +333,8 @@ function end(p: [number, number]) {
   }
   drag.on = dragging = false;
   drag.box = undefined;
-  holder.style.cursor = "grab";
-  if (drag.nodes) {
-    drag.nodes = undefined;
-    void simulate();
-  }
+  holder.style.cursor = nodeAt(...p) >= 0 ? "pointer" : "grab";
+  drag.nodes = undefined;
   request();
 }
 function stop(e: PointerEvent) {
@@ -413,6 +354,17 @@ addEventListener("pointermove", shift);
 addEventListener("pointerup", stop);
 addEventListener("pointercancel", stop);
 frame.addEventListener("mousemove", (e) => move(...local(e)));
+frame.addEventListener("mouseleave", () => {
+  clearTimeout(timer);
+  hoverKept++;
+  if (tip) tip.style.visibility = "hidden";
+  tipNode = -1;
+  if (!drag.on) holder.style.cursor = "grab";
+  if (hoverEdge >= 0 || hoverNode >= 0) {
+    hoverEdge = hoverNode = -1;
+    marks();
+  }
+});
 frame.addEventListener(
   "wheel",
   (e) => {
@@ -437,22 +389,16 @@ const KEYS = new Map([
 ]);
 frame.addEventListener("keydown", (e) => {
   const k = KEYS.get(e.keyCode);
-  if (k) {
-    e.preventDefault();
-    if (!e.shiftKey) {
-      keys.add(k);
-      request();
-    }
-  }
+  if (!k || e.shiftKey) return;
+  e.preventDefault();
+  // Move once per key event. Never keep moving after focus or key release.
+  if (k === "u") v.y += 10;
+  else if (k === "d") v.y -= 10;
+  else if (k === "l") v.x += 10;
+  else if (k === "r") v.x -= 10;
+  else zoom(Math.max(1e-5, Math.min(10, v.k * (k === "+" ? 1.1 : 1 / 1.1))), v.w / 2, v.h / 2);
+  request();
 });
-frame.addEventListener("keyup", (e) => {
-  const k = KEYS.get(e.keyCode);
-  if (k) {
-    e.preventDefault();
-    keys.delete(k);
-  }
-});
-frame.addEventListener("blur", () => keys.clear());
 
 // --- start --------------------------------------------------------------------------------------------------------
 const more = () =>

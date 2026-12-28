@@ -71,14 +71,6 @@
 }
 }
 @media (hover:hover) {
-.sx-appCourseCodePageStyle8:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):is(:where(.ui-group):hover *) {--tw-translate-x:calc(var(--spacing) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)
-}
-}
-@media (hover:hover) {
-.sx-appDegreePageStyle17:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):is(:where(.ui-group):hover *) {--tw-translate-x:var(--spacing);translate:var(--tw-translate-x) var(--tw-translate-y)
-}
-}
-@media (hover:hover) {
 .sx-appDegreeSlugPageStyle43:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):is(:where(.ui-group):hover *) {color:var(--foreground)
 }
 }
@@ -107,8 +99,6 @@
 @media (hover:hover) {
 .sx-appPageStyle12:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):is(:where(.ui-group):hover *) {opacity:1
 }
-}
-.sx-appDegreePageStyle11:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):is(:where(.ui-group):active *) {scale:.98
 }
 .sx-appDegreeSlugPageStyle78:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):is(:where(.ui-group)[data-state=open] *) {rotate:180deg
 }
@@ -688,41 +678,9 @@
 }
 :is(.sx-componentsUiCommandStyle4:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) *)[data-slot=command-input-wrapper] {height:calc(var(--spacing) * 12)
 }
-.sx-appDegreeSlugPageStyle79:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {animation:exit var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)
-}
-.sx-componentsUiDialogStyle1:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {animation:exit var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)
-}
-.sx-componentsUiDialogStyle2:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {animation:exit var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)
-}
-.sx-appDegreeSlugPageStyle79:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {--tw-exit-opacity:0
-}
-.sx-componentsUiDialogStyle1:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {--tw-exit-opacity:0
-}
-.sx-componentsUiDialogStyle2:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {--tw-exit-opacity:0
-}
-.sx-appDegreeSlugPageStyle79:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {--tw-exit-scale:.95
-}
-.sx-componentsUiDialogStyle2:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=closed] {--tw-exit-scale:.95
-}
-.sx-appDegreeSlugPageStyle79:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {animation:enter var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)
-}
-.sx-componentsUiDialogStyle1:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {animation:enter var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)
-}
-.sx-componentsUiDialogStyle2:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {animation:enter var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none)
-}
 .sx-componentsUiDialogStyle3:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {background-color:var(--accent)
 }
 .sx-componentsUiDialogStyle3:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {color:var(--muted-foreground)
-}
-.sx-appDegreeSlugPageStyle79:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {--tw-enter-opacity:0
-}
-.sx-componentsUiDialogStyle1:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {--tw-enter-opacity:0
-}
-.sx-componentsUiDialogStyle2:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {--tw-enter-opacity:0
-}
-.sx-appDegreeSlugPageStyle79:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {--tw-enter-scale:.95
-}
-.sx-componentsUiDialogStyle2:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)[data-state=open] {--tw-enter-scale:.95
 }
 @media (min-width:40rem) {
 :where(.sx-appCourseCodePageStyle11>:not(:last-child)) {--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)))
