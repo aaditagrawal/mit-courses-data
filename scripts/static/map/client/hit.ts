@@ -170,25 +170,13 @@ export function createHits(s: Scene) {
         }
       return -1;
     },
-    /** While nodes are moving (`live`) a plain scan is cheaper than rebuilding the edge grid every frame. */
-    edge(X: number, Y: number, live = false) {
-      let best = 10,
-        hit = -1;
-      if (live && !edgesReady) {
-        for (let i = 0; i < m; i++) {
-          const d = edgeDistance(s, i, X, Y);
-          if (d < best) {
-            best = d;
-            hit = i;
-          }
-        }
-        return hit;
-      }
+    edge(X: number, Y: number) {
+      let hit = -1;
       if (!nodesReady) buildNodes();
       if (!edgesReady) buildEdges();
       const q = cell(X, Y),
         E = ends!;
-      best = 100;
+      let best = 100;
       if (q >= 0)
         for (let k = es[q], e = es[q + 1]; k < e; k++) {
           const id = el[k],

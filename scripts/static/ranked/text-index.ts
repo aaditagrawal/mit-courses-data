@@ -13,7 +13,7 @@ const K = 1.2,
   B = 0.7,
   D = 0.5,
   K1 = K + 1;
-export const MAX_WORD = 257; // the longest term index.bin can hold (8 bit) plus two edits
+export const MAX_WORD = 257; // the longest term the binary index can hold (8 bit) plus two edits
 const HOT_WORDS = 128,
   HOT_DOCS = 300;
 const LETTER = Uint32Array.from({ length: 38 }, (_, c) =>

@@ -1,6 +1,7 @@
 /// <reference types="bun" />
 
-declare module "*.bin" {
-  const data: ArrayBuffer;
-  export default data;
+declare module "virtual:catalogue" {
+  export const INDEX: string;
+  export const RANKER: string;
+  export const DIRECTORY: string;
 }

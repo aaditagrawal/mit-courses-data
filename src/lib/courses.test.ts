@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { getAllCourseSummaries, getCourseByCode, getDepartmentData } from "./courses";
-import { searchCourses } from "./api/search";
+import { searchCourses } from "./catalogue/search";
 
 test("IIE courses are available through the catalogue and course search", () => {
   const meditation = getCourseByCode("IIE 4333");

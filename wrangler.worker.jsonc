@@ -2,9 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mit-courses-data",
   "account_id": "9aadf54c657ec2e0abcf1192acfb5c9a",
-  "main": "scripts/static/worker.ts",
   "compatibility_date": "2024-12-16",
-  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "routes": [
     {
@@ -16,7 +14,6 @@
     "directory": "out/public",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api", "/api/*"],
   },
   "observability": {
     "enabled": true,
@@ -29,5 +26,4 @@
       "head_sampling_rate": 0.05,
     },
   },
-  "minify": true,
 }

@@ -1,5 +1,4 @@
-// The public tree contains only HTML and browser assets. Keep the Worker index
-// alongside it, never in the web root. Build in a private tree before swapping.
+// Build the complete public tree in a private directory before swapping.
 import {
   cpSync,
   existsSync,
@@ -12,7 +11,9 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { getAllCourseSummaries } from "@/lib/courses";
-import { getAllDegreeSummaries } from "@/lib/degrees";
+import { getAllDegreeSummaries, getDegreeData } from "@/lib/degrees";
+import { getDepartmentBySlug, getDepartmentSummaries } from "@/lib/catalogue/search";
+import type { Directory } from "./data";
 import { buildIndex } from "./ranked/build";
 import { pack } from "./search/payload.js";
 import { templates, bundle, graphScript } from "./compile";
@@ -62,21 +63,35 @@ async function build(stage: string) {
   const courses = getAllCourseSummaries(),
     degrees = getAllDegreeSummaries();
   const search = asset("search.json", pack({ courses, degrees }));
-  const [theme, client, docs] = await Promise.all([
-    bundle("theme.ts"),
-    bundle("client.ts"),
-    bundle("docs.ts"),
-  ]);
+  const directory: Directory = {
+    degrees: degrees.map(({ slug }) => ({
+      slug,
+      file: asset("plan-" + slug + ".json", JSON.stringify(getDegreeData(slug))),
+    })),
+    departments: getDepartmentSummaries().map(({ name, slug, courseCount }) => ({
+      name,
+      slug,
+      courseCount,
+      file: asset(
+        "department-" + slug.toLowerCase() + ".json",
+        JSON.stringify(getDepartmentBySlug(slug)),
+      ),
+    })),
+  };
+  const [theme, ranker] = await Promise.all([bundle("theme.ts"), bundle("ranked/engine.ts")]);
+  const client = await bundle("client.ts", {
+    INDEX: asset("catalogue.gz", Bun.gzipSync(buildIndex(), { level: 9 })),
+    RANKER: asset("ranker.js", ranker),
+    DIRECTORY: asset("directory.json", JSON.stringify(directory)),
+  });
   const script = asset("site.js", client);
   const pages = await render(search, "/favicon.ico?v=" + hashed(icon), sans, script);
   const map = await graphScript(asset);
   const source = [read("src/app/reset.css"), read("src/styles/selectors.css"), css].join("\n");
-  stylePages(
-    pages,
-    source,
-    fonts + read("scripts/static/site.css"),
-    read("scripts/static/map/style.css"),
-  );
+  stylePages(pages, source, fonts + read("scripts/static/site.css"), {
+    "explore.html": read("scripts/static/map/style.css"),
+    "webmcp.html": read("src/styles/webmcp.css"),
+  });
   // Prefetch static documents only on deliberate pointer or touch intent.
   const prefetch = JSON.stringify({
     prefetch: [
@@ -91,7 +106,7 @@ async function build(stage: string) {
             "/project-work",
             "/project-work-honours",
             "/explore",
-            "/api-docs",
+            "/webmcp",
           ].map((href_matches) => ({ href_matches })),
         },
         eagerness: "moderate",
@@ -106,11 +121,10 @@ async function build(stage: string) {
     "</script>";
   for (const [file, html] of pages) {
     let text = html.replace("<style>", () => start + "<style>");
-    const extra = file === "explore.html" ? map : file === "api-docs.html" ? docs : "";
-    if (extra)
+    if (file === "explore.html")
       text = text.replace(
         "</body>",
-        () => '<script type="module">' + inline(extra) + "</script></body>",
+        () => '<script type="module">' + inline(map) + "</script></body>",
       );
     put(file, text);
   }
@@ -132,7 +146,7 @@ async function build(stage: string) {
   X-Content-Type-Options: nosniff
 `,
   );
-  writeFileSync(join(stage, "index.bin"), buildIndex());
+  put("_redirects", "/api-docs /webmcp 301\n/api-docs/ /webmcp 301\n");
   console.log(
     `Built ${pages.size} static pages including ${courses.length} courses and ${degrees.length} degrees.`,
   );
@@ -147,7 +161,6 @@ try {
   if (existsSync(target)) renameSync(target, previous);
   try {
     renameSync(join(stage, "public"), target);
-    renameSync(join(stage, "index.bin"), join(root, "index.bin"));
   } catch (error) {
     if (existsSync(target)) renameSync(target, join(stage, "public"));
     if (existsSync(previous)) renameSync(previous, target);

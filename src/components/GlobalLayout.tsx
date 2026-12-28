@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
+import { attachWebMCP } from "@/lib/catalogue/webmcp";
+import { nextCatalogue } from "@/lib/catalogue/next";
 import { styleClass } from "@/styles/classes";
 
 import { ModeToggle } from "@/components/mode-toggle";
@@ -15,6 +18,7 @@ interface Props {
 }
 
 export function GlobalLayout({ children, courses, degrees }: Props) {
+  useEffect(() => attachWebMCP(nextCatalogue), []);
   return (
     <CommandMenuProvider courses={courses}>
       <GlobalCommandDialog courses={courses} degrees={degrees} />

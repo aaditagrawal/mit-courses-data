@@ -22,8 +22,9 @@ const nextConfig: NextConfig = {
     config.module.rules.push({ test: /\.stylex\.js$/, use: [stylexLoader] });
     return config;
   },
-  // Remove 'export' - next-on-pages handles SSR on Workers
-  // No static export needed
+  async redirects() {
+    return [{ source: "/api-docs", destination: "/webmcp", permanent: true }];
+  },
 };
 
 export default nextConfig;

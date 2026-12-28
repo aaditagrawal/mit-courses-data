@@ -1,10 +1,14 @@
 import { getCourseLink } from "@/lib/utils";
 import type { CourseSummary, SearchResult } from "@/lib/courses";
 import type { DegreeSummary } from "@/lib/degrees";
-import type { GeneralSearchResult } from "@/lib/api/search";
+import { attachWebMCP } from "@/lib/catalogue/webmcp";
+import { attachGuide } from "@/lib/catalogue/guide";
+import { INDEX, RANKER, DIRECTORY } from "virtual:catalogue";
+import { staticCatalogue } from "./data";
 import { open, hits } from "./search/core.js";
 import { unpack } from "./search/payload.js";
 
+const catalogue = staticCatalogue(INDEX, RANKER, DIRECTORY);
 const dialog = document.querySelector<HTMLDialogElement>("#palette")!;
 const input = dialog.querySelector("input")!;
 const list = dialog.querySelector<HTMLElement>("#matches")!;
@@ -24,8 +28,7 @@ const cache = new Map<string, Results>();
 let local: Suggestions | undefined, loading: Promise<void> | undefined;
 let active: HTMLAnchorElement | undefined;
 let moved = false;
-let pending: AbortController | undefined,
-  timer = 0;
+let pending: AbortController | undefined;
 const options: HTMLAnchorElement[] = [];
 const pools = {
   courses: document.getElementById("courses")!,
@@ -140,10 +143,7 @@ function withSnippet(course: SearchResult, query: string): Course {
 }
 async function rank(q: string, signal: AbortSignal) {
   try {
-    const params = new URLSearchParams({ q, type: "all", limit: String(previewCount) });
-    const response = await fetch("/api/v1/search?" + params, { signal });
-    if (!response.ok) throw new Error("Search unavailable");
-    const { data }: { data: GeneralSearchResult } = await response.json();
+    const data = await catalogue.search({ q, type: "all", limit: previewCount }, signal);
     if (signal.aborted || input.value.trim() !== q || !dialog.open) return;
     const query = q.toLowerCase();
     const result = {
@@ -158,7 +158,6 @@ async function rank(q: string, signal: AbortSignal) {
   }
 }
 function cancel() {
-  clearTimeout(timer);
   pending?.abort();
 }
 function update() {
@@ -169,7 +168,7 @@ function update() {
   show(cached ?? matches(q), cached ? "No results found." : "Searching...");
   if (!q || cached) return;
   const controller = (pending = new AbortController());
-  timer = window.setTimeout(() => void rank(q, controller.signal), 120);
+  void rank(q, controller.signal);
 }
 function toggle() {
   if (dialog.open) {
@@ -229,3 +228,6 @@ for (const details of document.querySelectorAll("details")) {
     details.dataset.state = details.open ? "open" : "closed";
   });
 }
+
+attachWebMCP(catalogue);
+if (document.getElementById("webmcp-guide")) attachGuide(catalogue);

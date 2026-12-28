@@ -1,4 +1,4 @@
-// Generates index.bin from the original data. The inverted index comes out of a real MiniSearch instance, so term order
+// Generates the binary search index from the original data. The inverted index comes out of a real MiniSearch instance, so term order
 // (which decides floating-point accumulation order), frequencies, field lengths and averages are the original's own.
 import MiniSearch from "minisearch";
 import { getAllCourses } from "@/lib/courses";
@@ -8,7 +8,7 @@ import {
   compactSearchText,
   courseDocumentId,
   normalizeSearchText,
-} from "@/lib/api/corpus";
+} from "@/lib/catalogue/corpus";
 import {
   DOC_BITS,
   DOC_MASK,
@@ -222,14 +222,11 @@ export function buildIndex() {
     compact: compact.join("\n"),
     degrees,
   };
-  const cj = fragments(courses),
-    dj = fragments(degrees);
+  const cj = fragments(courses);
   const sections = {
     strings: enc.encode(JSON.stringify(strings)),
     courseJson: cj.json,
     courseOff: cj.off,
-    degreeJson: dj.json,
-    degreeOff: dj.off,
     group: u8(group),
     tagId: u8(tagId),
     titleFirst: u16(titleFirst),

@@ -3,7 +3,12 @@ import { mapClasses, mergeRules, minify, purge, shortSentinels, tokenName, usage
 const dynamicClasses = new Set(["dark", "light", "vis-network", "vis-tooltip", "box"]);
 // Each group gets exactly the CSS its pages and interactive states can use.
 // Inline the compressed selectors so a first visit needs no other stylesheet.
-export function stylePages(pages: Map<string, string>, css: string, common: string, graph: string) {
+export function stylePages(
+  pages: Map<string, string>,
+  css: string,
+  common: string,
+  extra: Record<string, string>,
+) {
   const groups = new Map<string, Map<string, string>>();
   for (const [file, html] of pages) {
     const kind = file.endsWith("/404.html") ? "404.html" : file.split("/")[0];
@@ -33,7 +38,7 @@ export function stylePages(pages: Map<string, string>, css: string, common: stri
     });
     mapClasses(root, strings, (s) => names.get(s)!, dynamicClasses);
     mergeRules(root);
-    const sheet = minify(root) + common + (name === "explore.html" ? graph : "");
+    const sheet = minify(root) + common + (extra[name] ?? "");
     if (/<\/style/i.test(sheet)) throw Error("Unsafe stylesheet");
     for (const [file, html] of group) {
       const text = html.replace(/ class="([^"]*)"/g, (_, value: string) => {

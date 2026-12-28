@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/command";
 import { CourseSummary, SearchResult } from "@/lib/courses";
 import { DegreeSummary } from "@/lib/degrees";
+import { nextCatalogue } from "@/lib/catalogue/next";
 import { SearchButton } from "./SearchButton";
 import { useCommandMenu } from "@/lib/command-menu-context";
 import { getCourseLink } from "@/lib/utils";
@@ -30,17 +31,6 @@ interface PaletteCourse extends CourseSummary {
 interface Props {
   courses: CourseSummary[];
   degrees: DegreeSummary[];
-}
-
-interface SearchApiResponse {
-  data?: {
-    courses?: {
-      data?: SearchResult[];
-    };
-    degrees?: {
-      data?: DegreeSummary[];
-    };
-  };
 }
 
 interface SearchHit {
@@ -103,8 +93,7 @@ export function GlobalCommandDialog({ courses, degrees }: Props) {
   const [isSearching, setIsSearching] = React.useState(false);
   const router = useRouter();
 
-  // Responses keyed by query. The palette fires a request per keystroke, so
-  // backspacing or retyping otherwise refetches results already in memory.
+  // Keep only the projected display rows for recently typed queries.
   const cache = React.useRef(new Map<string, SearchHit>());
 
   // Only the rows that get rendered are ever sampled. Deferred to an effect so
@@ -147,33 +136,16 @@ export function GlobalCommandDialog({ courses, degrees }: Props) {
     const controller = new AbortController();
     setIsSearching(true);
 
-    const timeout = window.setTimeout(async () => {
+    async function search() {
       try {
-        const response = await fetch(
-          `/api/v1/search?q=${encodeURIComponent(trimmedQuery)}&type=all&limit=${PREVIEW_COUNT}`,
-          {
-            signal: controller.signal,
-          },
+        const data = await nextCatalogue.search(
+          { q: trimmedQuery, type: "all", limit: PREVIEW_COUNT },
+          controller.signal,
         );
-
-        if (!response.ok) {
-          setHit(EMPTY_HIT);
-          return;
-        }
-
-        // SAFETY: the response comes from this app's own /api/v1/search route,
-        // whose envelope SearchApiResponse mirrors. Every field below is read
-        // through optional chaining with an empty-array fallback, so a payload
-        // that ever drifts from the contract degrades to "no results" rather
-        // than throwing.
-        const payload = (await response.json()) as SearchApiResponse;
-        // Projected before caching: retaining raw results would hold the
-        // syllabus and reference text this PR exists to stop shipping.
+        if (controller.signal.aborted) return;
         const next: SearchHit = {
-          courses: (payload.data?.courses?.data ?? []).map((course) =>
-            toPaletteCourse(course, trimmedQuery),
-          ),
-          degrees: payload.data?.degrees?.data ?? [],
+          courses: data.courses.data.map((course) => toPaletteCourse(course, trimmedQuery)),
+          degrees: data.degrees.data,
         };
 
         if (cache.current.size >= QUERY_CACHE_LIMIT) {
@@ -193,11 +165,11 @@ export function GlobalCommandDialog({ courses, degrees }: Props) {
           setIsSearching(false);
         }
       }
-    }, 120);
+    }
+    void search();
 
     return () => {
       controller.abort();
-      window.clearTimeout(timeout);
     };
   }, [query]);
 
