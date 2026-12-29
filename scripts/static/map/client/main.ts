@@ -1,4 +1,5 @@
 // The map page: view, pointer, keyboard and hover behaviour of NetworkGraph.tsx + vis-network, on our own renderer.
+import { createGraphTooltip } from "@/lib/graph-tooltip";
 import { getCourseLink } from "@/lib/utils";
 import { DATA, LATE } from "virtual:map";
 import { create2D } from "./canvas2d";
@@ -10,6 +11,7 @@ import type { Renderer, View } from "./types";
 const $ = (q: string) => document.querySelector<HTMLElement>(q)!,
   holder = $("#map"),
   frame = $("#view"),
+  tooltip = createGraphTooltip(frame),
   s = decode(DATA),
   hits = createHits(s),
   sim = createSimulation(s),
@@ -28,6 +30,7 @@ const selected = new Uint8Array(n),
   chosen = new Uint8Array(m);
 let hoverNode = -1,
   hoverEdge = -1,
+  mouse: Point | undefined,
   hoverKept = -1,
   tries = 0;
 
@@ -56,6 +59,9 @@ const draw = () => {
 function moved() {
   hits.moved();
   renderer.nodes();
+  // A spring can move a course out from under a stationary pointer.
+  // Touch holds are deliberate selections and have no mouse position.
+  if (mouse) hover(...mouse);
 }
 const request = () => {
   if (!queued) {
@@ -87,7 +93,7 @@ function center(w: number, h: number) {
   v.y = h / 2 - ((top + bottom) / 2) * v.k;
 }
 function zoom(k: number, px: number, py: number) {
-  hideTip();
+  leave();
   k = Math.max(fitScale(v.w, v.h) * 0.4, Math.min(10, k));
   const f = k / v.k,
     cx = X(drag.sx),
@@ -118,7 +124,7 @@ function resize() {
     H = Math.round(h * dpr);
   if (!w || !h || (canvas.width === W && canvas.height === H && w === v.w && h === v.h)) return;
   if (v.w) {
-    hideTip();
+    leave();
     const f = fitScale(w, h) / fitScale(v.w, v.h);
     v.x = w / 2 - (v.w / 2 - v.x) * f;
     v.y = h / 2 - (v.h / 2 - v.y) * f;
@@ -134,7 +140,7 @@ function resize() {
 // --- hover, selection, tooltip ------------------------------------------------------------------------------------
 const X = (px: number) => (px - v.x) / v.k,
   Y = (py: number) => (py - v.y) / v.k,
-  nodeAt = (px: number, py: number) => hits.node(X(px), Y(py));
+  nodeAt = (px: number, py: number) => hits.node(X(px), Y(py), lastStep !== undefined);
 function marks() {
   for (let i = 0; i < n; i++) state[i] = selected[i] | (i === hoverNode ? 2 : 0);
   for (let e = 0; e < m; e++)
@@ -148,9 +154,18 @@ function marks() {
   renderer.edges();
   request();
 }
-function hover(px: number, py: number) {
+function hover(px: number, py: number, pointerMoved = false) {
   const node = nodeAt(px, py),
     edge = node < 0 && lastStep === undefined ? hits.edge(X(px), Y(py)) : -1;
+  if (node !== hoverNode || (tipNode >= 0 && tipNode !== node)) hideTip();
+  if (node >= 0 && (pointerMoved || node !== hoverNode)) {
+    if (tipNode === node) tooltip.place(px, py);
+    else {
+      clearTimeout(timer);
+      hoverKept++;
+      timer = window.setTimeout(showTip, 100, px, py, node);
+    }
+  }
   if (node === hoverNode && edge === hoverEdge) return;
   if (!drag.on) holder.style.cursor = node >= 0 ? "pointer" : "grab";
   hoverNode = node;
@@ -173,54 +188,22 @@ function click(i: number, px: number, py: number) {
   marks();
   if (i >= 0 && !s.kind[i]) location.assign(getCourseLink(s.label[i]));
 }
-let tip: HTMLElement | undefined,
-  tipNode = -1,
+let tipNode = -1,
   timer = 0;
 function hideTip() {
   clearTimeout(timer);
   hoverKept++;
-  if (tip) tip.style.visibility = "hidden";
+  tooltip.hide();
   tipNode = -1;
 }
-const place = (px: number, py: number) => {
-  const t = tip!,
-    w = t.offsetWidth,
-    h = t.offsetHeight,
-    W = frame.clientWidth,
-    H = frame.clientHeight,
-    tx = Math.trunc(px + 10),
-    ty = Math.trunc(py > h + 20 ? py - h - 14 : py + 14);
-  t.style.left = Math.max(5, Math.min(tx, W - w - 5)) + "px";
-  t.style.top = Math.max(5, Math.min(ty, H - h - 5)) + "px";
-  t.style.visibility = "visible";
-};
-async function showTip(px: number, py: number, i = nodeAt(px, py)) {
+async function showTip(px: number, py: number, i: number) {
   timer = 0;
   if (i < 0) return;
   const at = ++hoverKept;
   const l = (titles ??= await more().catch(() => undefined));
   if (!l || at !== hoverKept) return;
-  if (!tip) {
-    tip = document.createElement("div");
-    tip.className = "vis-tooltip";
-    frame.append(tip);
-  }
   tipNode = i;
-  tip.innerText = l.title(i);
-  place(px, py);
-}
-function move(px: number, py: number) {
-  if (down.size) return;
-  if (tipNode >= 0) {
-    if (nodeAt(px, py) !== tipNode) hideTip();
-    else place(px, py);
-  }
-  if (tipNode < 0) {
-    clearTimeout(timer);
-    hoverKept++;
-    timer = window.setTimeout(showTip, 100, px, py);
-  }
-  hover(px, py);
+  tooltip.show(l.title(i), px, py);
 }
 
 // --- pointers -----------------------------------------------------------------------------------------------------
@@ -267,7 +250,7 @@ function start(e: PointerEvent) {
   frame.setPointerCapture(e.pointerId);
   frame.focus({ preventScroll: true });
   down.set(e.pointerId, p);
-  hideTip();
+  leave();
   clearTimeout(press);
   if (down.size > 1) {
     if (drag.on) end(p, e.timeStamp, true);
@@ -396,6 +379,7 @@ function stop(e: PointerEvent) {
     click(pressedNode, ...p);
 }
 function leave() {
+  mouse = undefined;
   hideTip();
   if (!drag.on) holder.style.cursor = "grab";
   if (hoverEdge >= 0 || hoverNode >= 0) {
@@ -424,7 +408,10 @@ function reset() {
 frame.addEventListener("pointerdown", start);
 frame.addEventListener("pointermove", (e) => {
   if (down.size) shift(e);
-  else if (e.pointerType !== "touch") move(...local(e));
+  else if (e.pointerType !== "touch") {
+    mouse = local(e);
+    hover(...mouse, true);
+  }
 });
 frame.addEventListener("pointerup", stop);
 frame.addEventListener("pointercancel", stop);
@@ -464,7 +451,7 @@ frame.addEventListener("keydown", (e) => {
   else if (e.key === "Escape") cancel();
   else return;
   e.preventDefault();
-  hideTip();
+  leave();
   request();
 });
 

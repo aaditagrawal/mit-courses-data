@@ -23,21 +23,3 @@
   border: 1px solid #97c2fc;
   background: #97c2fc33;
 }
-.vis-tooltip {
-  position: absolute;
-  visibility: hidden;
-  width: max-content;
-  max-width: min(22rem, 100% - 12px);
-  padding: 0.625rem 0.875rem;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--popover-foreground);
-  background-color: var(--popover);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
-  pointer-events: none;
-  z-index: 5;
-}

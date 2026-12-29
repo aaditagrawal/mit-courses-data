@@ -44,6 +44,7 @@ test("the hit grid agrees with a full scan before and after movement", () => {
         if (Math.abs(s.x[j] - x) < s.r[j] + 1 && Math.abs(s.y[j] - y) < s.r[j] - 1) node = j;
       }
       expect(grid.node(x, y)).toBe(node);
+      expect(grid.node(x, y, true)).toBe(node);
       let edge = -1,
         dist = 10;
       for (let j = 0; j < s.m; j++) {
@@ -56,6 +57,20 @@ test("the hit grid agrees with a full scan before and after movement", () => {
       expect(grid.edge(x, y)).toBe(edge);
     }
   }
+});
+test("a stationary pointer follows the current course during movement and after settling", () => {
+  const s = scene(),
+    hits = createHits(s);
+  s.x[0] = s.y[0] = s.y[1] = 10000;
+  s.x[1] = 10500;
+  expect(hits.node(10000, 10000)).toBe(0);
+  s.x[0] = 9500;
+  hits.moved();
+  expect(hits.node(10000, 10000, true)).toBe(-1);
+  s.x[1] = 10000;
+  hits.moved();
+  expect(hits.node(10000, 10000, true)).toBe(1);
+  expect(hits.node(10000, 10000)).toBe(1);
 });
 test("touch selection picks the closest current node and leaves empty space for panning", () => {
   const s = scene();

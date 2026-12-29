@@ -6,8 +6,9 @@ import { GraphControls } from "./GraphControls";
 
 import { useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { Network, Options } from "vis-network";
+import { Network, Options, type Position } from "vis-network";
 import { DataSet } from "vis-data";
+import { createGraphTooltip } from "@/lib/graph-tooltip";
 import { getCourseLink } from "@/lib/utils";
 
 interface CourseNode {
@@ -50,7 +51,8 @@ type NodeGlyph = "dot" | "diamond";
 interface GraphNodeBase {
   id: number;
   label: string;
-  title: string;
+  // Keep the title out of vis-network's mouse-only popup handler.
+  details: string;
   color: NodeColor;
   font: {
     color: string;
@@ -161,7 +163,7 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       graphNodes.push({
         id: index,
         label: course.code,
-        title: `${course.title}\n${department}`,
+        details: `${course.title}\n${department}`,
         color: nodeColor(color, "transparent"),
         font: {
           color: "#fff",
@@ -208,7 +210,7 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       graphNodes.push({
         id: hubNodeId,
         label: prefix,
-        title: `${prefix} courses (${group.indices.length})`,
+        details: `${prefix} courses (${group.indices.length})`,
         color: nodeColor(color, "rgba(255,255,255,0.3)"),
         font: {
           color: "#fff",
@@ -262,7 +264,7 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       graphNodes.push({
         id: hubNodeId,
         label: degree.slug.replace("btech-", "").toUpperCase(),
-        title: `${degree.title}\n${degreeNodeIndices.length} courses`,
+        details: `${degree.title}\n${degreeNodeIndices.length} courses`,
         color: nodeColor(degreeColor, "rgba(255,255,255,0.5)"),
         font: {
           color: "#fff",
@@ -339,7 +341,6 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       },
       interaction: {
         hover: true,
-        tooltipDelay: 100,
         hideEdgesOnDrag: false,
         hideEdgesOnZoom: true,
         zoomView: true,
@@ -358,8 +359,56 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
     };
 
     // Create network
-    const network = new Network(containerRef.current, { nodes, edges }, options);
+    const container = containerRef.current;
+    const network = new Network(container, { nodes, edges }, options);
     networkRef.current = network;
+    const tooltip = createGraphTooltip(container);
+    let mouse: Position | undefined, shown: number | undefined;
+    function showDetails(id: number, point: Position) {
+      const node = nodes.get(id);
+      if (!node) return;
+      shown = id;
+      tooltip.show(node.details, point.x, point.y);
+    }
+    const dismiss = () => {
+      mouse = shown = undefined;
+      tooltip.hide();
+      container.style.cursor = "grab";
+    };
+    function checkHover() {
+      if (!mouse) return;
+      const id = network.getNodeAt(mouse);
+      if (id === shown) return;
+      if (id !== undefined) {
+        container.style.cursor = "pointer";
+        showDetails(Number(id), mouse);
+      } else {
+        shown = undefined;
+        container.style.cursor = "grab";
+        tooltip.hide();
+      }
+    }
+    function onPointerMove(event: PointerEvent) {
+      if (event.pointerType === "touch" || event.buttons) return;
+      const rect = container.getBoundingClientRect();
+      mouse = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      checkHover();
+    }
+    function leave(event: PointerEvent) {
+      // Touch release also fires pointerleave. Keep held details readable.
+      if (event.pointerType !== "touch") dismiss();
+    }
+    network.on("hold", ({ nodes: selected, pointer }) => {
+      if (selected.length) showDetails(selected[0], pointer.DOM);
+    });
+    network.on("beforeDrawing", checkHover);
+    network.on("zoom", dismiss);
+    network.on("resize", dismiss);
+    container.addEventListener("pointermove", onPointerMove);
+    container.addEventListener("pointerleave", leave);
+    container.addEventListener("pointercancel", dismiss);
+    document.addEventListener("pointerdown", dismiss);
+    window.addEventListener("blur", dismiss);
 
     // Stop the expensive initial layout. Let node drags wake the solver,
     // with a time bound in case ForceAtlas never reaches its velocity threshold.
@@ -393,38 +442,28 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       }
     });
 
-    // Change cursor on hover
-    network.on("hoverNode", () => {
-      if (containerRef.current) {
-        containerRef.current.style.cursor = "pointer";
-      }
-    });
-
-    network.on("blurNode", () => {
-      if (containerRef.current) {
-        containerRef.current.style.cursor = "grab";
-      }
-    });
-
     network.on("dragStart", (params) => {
+      dismiss();
       pull(params);
-      if (containerRef.current) {
-        containerRef.current.style.cursor = "grabbing";
-      }
+      container.style.cursor = "grabbing";
     });
 
     network.on("dragging", pull);
     network.on("dragEnd", (params) => {
       pull(params);
-      if (containerRef.current) {
-        containerRef.current.style.cursor = "grab";
-      }
+      container.style.cursor = "grab";
     });
 
     // Cleanup
     return () => {
       clearTimeout(idleTimer);
       reduced.removeEventListener("change", sleep);
+      container.removeEventListener("pointermove", onPointerMove);
+      container.removeEventListener("pointerleave", leave);
+      container.removeEventListener("pointercancel", dismiss);
+      document.removeEventListener("pointerdown", dismiss);
+      window.removeEventListener("blur", dismiss);
+      tooltip.hide();
       networkRef.current = null;
       network.destroy();
     };
