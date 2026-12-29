@@ -21,6 +21,7 @@ export interface View {
   w: number;
   h: number;
   dpr: number;
+  dark: boolean;
 }
 export interface Renderer {
   /** Positions or node states changed. */

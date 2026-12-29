@@ -1,6 +1,5 @@
 import { styles } from "@/styles/site.stylex";
 import { styleClass } from "@/styles/classes";
-import { ModeToggle } from "@/components/mode-toggle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MoveLeft, BookOpen, GraduationCap } from "lucide-react";
@@ -21,7 +20,6 @@ export default function MiniProjectsPage() {
           <MoveLeft className={styleClass("appCourseCodePageStyle8")} />
           <span className={styleClass("appCourseCodePageStyle9")}>Back to Home</span>
         </Link>
-        <ModeToggle />
       </nav>
 
       {/* Main Content */}

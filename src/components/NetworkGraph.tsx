@@ -1,6 +1,8 @@
 "use client";
 
 import { styleClass } from "@/styles/classes";
+import "@/styles/graph-controls.css";
+import { GraphControls } from "./GraphControls";
 
 import { useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -122,7 +124,12 @@ function stableUnit(key: string): number {
 
 export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const networkRef = useRef<Network | null>(null);
   const router = useRouter();
+
+  const zoomIn = useCallback(() => zoom(networkRef.current, 1.5), []);
+  const zoomOut = useCallback(() => zoom(networkRef.current, 1 / 1.5), []);
+  const fit = useCallback(() => networkRef.current?.fit(), []);
 
   const handleNodeClick = useCallback(
     (code: string) => {
@@ -333,7 +340,7 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       interaction: {
         hover: true,
         tooltipDelay: 100,
-        hideEdgesOnDrag: true,
+        hideEdgesOnDrag: false,
         hideEdgesOnZoom: true,
         zoomView: true,
         dragView: true,
@@ -352,13 +359,30 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
 
     // Create network
     const network = new Network(containerRef.current, { nodes, edges }, options);
+    networkRef.current = network;
 
-    // Keep the layout stable once the initial offscreen computation completes.
-    network.once("stabilizationIterationsDone", () => network.setOptions({ physics: false }));
+    // Stop the expensive initial layout. Let node drags wake the solver,
+    // with a time bound in case ForceAtlas never reaches its velocity threshold.
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let idleTimer = 0;
+    const sleep = () => {
+      clearTimeout(idleTimer);
+      idleTimer = 0;
+      network.setOptions({ physics: false });
+    };
+    const pull = ({ nodes: selected }: { nodes: number[] }) => {
+      if (!selected.length || reduced.matches) return;
+      if (!idleTimer) network.setOptions({ physics: true });
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(sleep, 1500);
+    };
+    network.once("stabilizationIterationsDone", sleep);
+    reduced.addEventListener("change", sleep);
 
     // Handle node clicks
     network.on("click", (params) => {
-      if (params.nodes.length > 0) {
+      // vis-network emits "click" for a long press as well as a tap.
+      if (params.event.type !== "press" && params.nodes.length > 0) {
         // Node ids are the numeric indices assigned above; naming the
         // type picks the single-id overload of DataSet.get.
         const nodeId: number = Number(params.nodes[0]);
@@ -382,13 +406,16 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
       }
     });
 
-    network.on("dragStart", () => {
+    network.on("dragStart", (params) => {
+      pull(params);
       if (containerRef.current) {
         containerRef.current.style.cursor = "grabbing";
       }
     });
 
-    network.on("dragEnd", () => {
+    network.on("dragging", pull);
+    network.on("dragEnd", (params) => {
+      pull(params);
       if (containerRef.current) {
         containerRef.current.style.cursor = "grab";
       }
@@ -396,6 +423,9 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
 
     // Cleanup
     return () => {
+      clearTimeout(idleTimer);
+      reduced.removeEventListener("change", sleep);
+      networkRef.current = null;
       network.destroy();
     };
   }, [courses, degrees, handleNodeClick]);
@@ -403,30 +433,18 @@ export function NetworkGraph({ courses, degrees = NO_DEGREES }: NetworkGraphProp
   return (
     <div className={styleClass("componentsNetworkGraphStyle1")}>
       {/* Graph container */}
-      <div
-        ref={containerRef}
-        className={styleClass("componentsNetworkGraphStyle2")}
-        style={{ minHeight: "600px" }}
-      />
+      <div ref={containerRef} className={styleClass("componentsNetworkGraphStyle2")} />
 
       {/* Loading indicator shown initially */}
       <div className={styleClass("componentsNetworkGraphStyle3")} id="graph-loading">
         <div className={styleClass("componentsExploreGraphStyle2")}>Initializing graph...</div>
       </div>
 
-      {/* Legend */}
-      <div className={styleClass("componentsNetworkGraphStyle5")}>
-        <div className={styleClass("componentsNetworkGraphStyle6")}>Controls</div>
-        <div>• Scroll to zoom</div>
-        <div>• Drag to pan</div>
-        <div>• Click node to view course</div>
-        <div>• Hover for details</div>
-        <div className={styleClass("componentsNetworkGraphStyle7")}>
-          <div className={styleClass("componentsNetworkGraphStyle8")}>Node Types</div>
-          <div>● Circles = Courses & Dept Hubs</div>
-          <div>◆ Diamonds = Degree Programs</div>
-        </div>
-      </div>
+      <GraphControls onZoomOut={zoomOut} onZoomIn={zoomIn} onFit={fit} />
     </div>
   );
+}
+
+function zoom(network: Network | null, factor: number) {
+  if (network) network.moveTo({ scale: Math.min(10, Math.max(0.01, network.getScale() * factor)) });
 }

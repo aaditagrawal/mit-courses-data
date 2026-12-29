@@ -89,7 +89,7 @@ async function build(stage: string) {
   const map = await graphScript(asset);
   const source = [read("src/app/reset.css"), read("src/styles/selectors.css"), css].join("\n");
   stylePages(pages, source, fonts + read("scripts/static/site.css"), {
-    "explore.html": read("scripts/static/map/style.css"),
+    "explore.html": read("scripts/static/map/style.css") + read("src/styles/graph-controls.css"),
     "webmcp.html": read("src/styles/webmcp.css"),
   });
   // Prefetch static documents only on deliberate pointer or touch intent.

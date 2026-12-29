@@ -22,23 +22,19 @@ export default function ExplorePage() {
       {/* Header */}
       <header className={styleClass("appExplorePageStyle2")}>
         <div className={styleClass("appExplorePageStyle3")}>
-          <div className={styleClass("appExplorePageStyle4")}>
-            <Link prefetch={false} href="/" className={styleClass("appExplorePageStyle5")}>
-              ← Home
-            </Link>
-            <div className={styleClass("appExplorePageStyle6")} />
-            <div>
-              <h1 className={styleClass("appExplorePageStyle7")}>Explore Courses</h1>
-              <p className={styleClass("appDegreeSlugPageStyle26")}>
-                {courses.length} courses • {degreeData.length} degrees • {departmentCount}{" "}
-                departments
-              </p>
-            </div>
-          </div>
+          <Link prefetch={false} href="/" className={styleClass("appExplorePageStyle5")}>
+            ← Home
+          </Link>
+          <div className={styleClass("appExplorePageStyle6")} />
+          <h1 className={styleClass("appExplorePageStyle7")}>Explore Courses</h1>
+          <p className={styleClass("appExplorePageStyle4")}>
+            {courses.length}&nbsp;courses • {degreeData.length}&nbsp;degrees • {departmentCount}
+            &nbsp;departments
+          </p>
         </div>
       </header>
 
-      {/* Graph container - full viewport */}
+      {/* Fill the available viewport below the responsive header. */}
       <div className={styleClass("appExplorePageStyle9")}>
         <ExploreGraph degrees={degreeData} />
       </div>

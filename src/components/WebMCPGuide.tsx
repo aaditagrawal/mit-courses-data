@@ -33,7 +33,6 @@ export function WebMCPGuide() {
           <div className={styleClass("componentsApiDocsPageStyle11")}>
             <Button
               variant="outline"
-              size="sm"
               xstyle={styles.appCourseCodePageStyle16}
               className="sx-appCourseCodePageStyle16 ui-text-defined"
               data-copy-docs=""

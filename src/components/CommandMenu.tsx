@@ -200,7 +200,7 @@ export function GlobalCommandDialog({ courses, degrees }: Props) {
         <input
           aria-label="Search courses, degrees, or content"
           className={styleClass("componentsCommandMenuStyle3")}
-          placeholder="Search courses, degrees, or content..."
+          placeholder="Search the catalogue…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -240,7 +240,7 @@ export function GlobalCommandDialog({ courses, degrees }: Props) {
               >
                 <BookOpen className={styleClass("componentsCommandMenuStyle2")} />
                 <div className={styleClass("componentsCommandMenuStyle5")}>
-                  <div className={styleClass("appMiniProjectsPageStyle8")}>
+                  <div className={styleClass("searchResultLabel")}>
                     <span className={styleClass("componentsCommandMenuStyle11")}>
                       {course.code}
                     </span>

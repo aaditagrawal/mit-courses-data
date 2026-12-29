@@ -42,7 +42,7 @@ test("every catalogue record is rendered and every internal document or asset li
   for (const file of html) {
     const content = read(file);
     expect(content).toContain('id="palette"');
-    expect(content).toContain("data-toggle-theme");
+    expect(content.match(/<button\b[^>]*\bdata-toggle-theme=/g)).toHaveLength(1);
     expect(content).toContain("<h1");
     if (file !== "webmcp.html") expect(content).not.toContain("#webmcp-guide");
     expect(content).not.toContain("/_next/");
@@ -79,9 +79,15 @@ test("every catalogue record is rendered and every internal document or asset li
       BigInt(Bun.hash(readFileSync(root + "/" + file))),
     );
   }
-  expect(read("explore.html")).toContain("<canvas");
-  expect(read("explore.html")).toContain("map-ready");
-  expect(read("explore.html")).not.toContain("vis-network/standalone");
+  const map = read("explore.html");
+  expect(map).toContain("<canvas");
+  expect(map).toContain("map-ready");
+  expect(map).not.toContain("vis-network/standalone");
+  expect(map).toContain("prefers-reduced-motion");
+  for (const id of ["graph-out", "graph-in", "graph-fit"]) {
+    expect(map).toMatch(new RegExp(`<button[^>]*id="${id}"[^>]*aria-label="[^"]+"`));
+  }
+  expect(read("index.html")).not.toContain("graph-controls");
   expect(read("course/404.html")).toContain("Subject Data Not Properly Published");
   expect(read("404.html")).toContain("Page Not Found");
   expect(read("webmcp.html")).toContain("Copy as Markdown");

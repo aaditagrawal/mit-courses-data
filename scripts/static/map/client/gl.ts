@@ -13,7 +13,7 @@ const EV =
   `layout(location=0)in uvec2 e;layout(location=1)in vec4 c;layout(location=2)in float h;out vec4 o;out vec2 q;void main(){
 vec2 a=T(e.x).xy*V.x+V.yz,b=T(e.y).xy*V.x+V.yz,d=b-a,m=abs(d),v=a+vec2(d.x<0.?-1.:1.,d.y>0.?1.:-1.)*min(vec2(max(m.x,m.y)*.5),m);
 float t=float(gl_VertexID>>1)/W.z,w=h>0.?W.y:W.x,z=max(w,1.)*.5+.5;vec2 g=mix(v-a,b-v,t);g=dot(g,g)>0.?normalize(g):vec2(1,0);
-q=vec2(float(gl_VertexID&1)*2.-1.,1)*z;P(mix(mix(a,v,t),mix(v,b,t),t)+vec2(-g.y,g.x)*q.x);o=(h>0.?vec4(vec3(132./255.),1)*c.a:vec4(c.rgb,1))*min(w,1.);}`;
+q=vec2(float(gl_VertexID&1)*2.-1.,1)*z;P(mix(mix(a,v,t),mix(v,b,t),t)+vec2(-g.y,g.x)*q.x);o=vec4(c.rgb,1)*min(w,1.)*(h>0.?.8:1.);}`;
 const EF = HEAD + `in vec4 o;in vec2 q;out vec4 r;void main(){r=o*clamp(q.y-abs(q.x),0.,1.);}`;
 // Node: shadow (Gaussian of shadowBlur/2 device pixels, unaffected by zoom, as Canvas does), fill, then border.
 const NV =
@@ -94,7 +94,7 @@ export function createGL(canvas: HTMLCanvasElement, s: Scene): Renderer | undefi
     ends[2 * i] = s.from[i];
     ends[2 * i + 1] = s.to[i];
     const c = s.rgb[s.to[i]];
-    tint.set([c >> 16, c >> 8, c, s.kind[s.to[i]] < 2 ? 64 : 38], 4 * i);
+    tint.set([c >> 16, c >> 8, c, 255], 4 * i);
   }
   buffer(ends);
   attr(0, 2, gl.UNSIGNED_SHORT);
@@ -188,7 +188,8 @@ export function createGL(canvas: HTMLCanvasElement, s: Scene): Renderer | undefi
     };
     const all = vao(run(s.label.keys(), false)),
       few = vao(null);
-    let F = 0;
+    let F = 0,
+      dark = false;
     const raster = (f: number) => {
       F = f;
       const big = 14 * f,
@@ -218,8 +219,8 @@ export function createGL(canvas: HTMLCanvasElement, s: Scene): Renderer | undefi
           4 * y,
         );
         ctx.lineWidth = 2 * f;
-        ctx.strokeStyle = "rgba(0,0,0,.5)";
-        ctx.fillStyle = "#fff";
+        ctx.strokeStyle = dark ? "rgba(0,0,0,.5)" : "rgba(255,255,255,.8)";
+        ctx.fillStyle = dark ? "#fff" : "#0f0f0f";
         chars.forEach((c, i) =>
           y % 3
             ? ctx.fillText(c, i * W + px, y * H + base)
@@ -242,9 +243,12 @@ export function createGL(canvas: HTMLCanvasElement, s: Scene): Renderer | undefi
         gl.bindBuffer(gl.ARRAY_BUFFER, few.b);
         gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
       },
-      size: (S: number, moving: boolean) => {
+      size: (S: number, moving: boolean, isDark: boolean) => {
         const f = Math.min(S, 7);
-        if (f !== F && !(moving && F && f < F * 2 && f > F / 2)) raster(f);
+        if (isDark !== dark || (f !== F && !(moving && F && f < F * 2 && f > F / 2))) {
+          dark = isDark;
+          raster(f);
+        }
         return S / F;
       },
       draw: () => {
@@ -283,7 +287,7 @@ export function createGL(canvas: HTMLCanvasElement, s: Scene): Renderer | undefi
           text = createText();
           upload();
         }
-        ratio = text.size(S, moving);
+        ratio = text.size(S, moving, v.dark);
       }
       const N = Math.max(8, Math.min(48, Math.ceil(Math.sqrt(S) * 24)));
       U.set([
@@ -296,7 +300,7 @@ export function createGL(canvas: HTMLCanvasElement, s: Scene): Renderer | undefi
         v.dpr,
         ratio,
         Math.max(v.k, 0.3) * v.dpr,
-        Math.max(2.5 * v.k, 0.3) * v.dpr,
+        Math.max(2.5 * v.k, 0.9) * v.dpr,
         N,
         small,
       ]);

@@ -4,6 +4,7 @@ import { styleClass } from "@/styles/classes";
 import { styles } from "@/styles/site.stylex";
 
 function ResultTemplate({ degree }: { degree: boolean }) {
+  const title = <span data-title="" className={styleClass("componentsCommandMenuStyle6")} />;
   return (
     <template id={degree ? "degree-option" : "course-option"}>
       <Link
@@ -21,15 +22,15 @@ function ResultTemplate({ degree }: { degree: boolean }) {
           <BookOpen className={styleClass("componentsCommandMenuStyle2")} />
         )}
         <div className={styleClass("componentsCommandMenuStyle5")}>
-          <div className={styleClass("appMiniProjectsPageStyle8")}>
-            {!degree && (
+          {degree ? (
+            title
+          ) : (
+            <div className={styleClass("searchResultLabel")}>
               <span data-code="" className={styleClass("componentsCommandMenuStyle11")} />
-            )}
-            <span data-title="" className={styleClass("componentsCommandMenuStyle6")} />
-            {!degree && (
+              {title}
               <span data-dept="" className={styleClass("componentsCommandMenuStyle13")} />
-            )}
-          </div>
+            </div>
+          )}
           <span
             data-snippet=""
             className={styleClass(
@@ -60,7 +61,7 @@ export function SearchDialog({ index }: { index: string }) {
             aria-controls="matches"
             aria-expanded="true"
             aria-label="Search courses, degrees, or content"
-            placeholder="Search courses, degrees, or content..."
+            placeholder="Search the catalogue…"
             className={styleClass("componentsCommandMenuStyle3")}
           />
         </div>

@@ -57,6 +57,21 @@ test("the hit grid agrees with a full scan before and after movement", () => {
     }
   }
 });
+test("touch selection picks the closest current node and leaves empty space for panning", () => {
+  const s = scene();
+  const grid = createHits(s);
+  // Separate two targets from the rest of the catalogue at a representative phone scale.
+  const scale = 0.08;
+  s.x[0] = 10000;
+  s.x[1] = s.x[0] + 10 / scale;
+  s.y[0] = s.y[1] = 10000;
+  expect(grid.nearest(s.x[0] + 4 / scale, s.y[0], 8 / scale)).toBe(0);
+  expect(grid.nearest(s.x[0] + 6 / scale, s.y[0], 8 / scale)).toBe(1);
+  expect(grid.nearest(s.x[0] - 9 / scale, s.y[0], 8 / scale)).toBe(-1);
+  s.x[0] += 1000;
+  grid.moved();
+  expect(grid.nearest(10000, s.y[0], 8 / scale)).toBe(-1);
+});
 test("the build-time layout solver respects fixed nodes", () => {
   const s = scene(),
     p = createPhysics(s.n, s.x, s.y, s.r, s.from, s.to);

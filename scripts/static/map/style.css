@@ -1,6 +1,3 @@
-#map {
-  min-height: 600px;
-}
 #view {
   position: relative;
   overflow: hidden;
@@ -9,6 +6,11 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#view:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
 }
 #view canvas {
   position: relative;
@@ -24,15 +26,18 @@
 .vis-tooltip {
   position: absolute;
   visibility: hidden;
-  padding: 5px;
-  white-space: nowrap;
-  font-family: verdana;
-  font-size: 14px;
-  color: #000;
-  background-color: #f5f4ed;
-  border-radius: 3px;
-  border: 1px solid #808074;
-  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+  width: max-content;
+  max-width: min(22rem, 100% - 12px);
+  padding: 0.625rem 0.875rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
   pointer-events: none;
   z-index: 5;
 }

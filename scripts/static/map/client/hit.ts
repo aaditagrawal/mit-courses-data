@@ -156,6 +156,20 @@ export function createHits(s: Scene) {
     moved() {
       nodesReady = edgesReady = false;
     },
+    // Use only on a missed touch press. On a phone some course dots
+    // are smaller than a fingertip, even with the whole graph in view.
+    nearest(X: number, Y: number, radius: number) {
+      let best = radius * radius,
+        hit = -1;
+      for (let i = 0; i < n; i++) {
+        const distance = (X - x[i]) ** 2 + (Y - y[i]) ** 2;
+        if (distance < best) {
+          best = distance;
+          hit = i;
+        }
+      }
+      return hit;
+    },
     /** grow 1 is vis-network's pointer box (one unit wider, one unit shorter), 0 is its tooltip point test. */
     node(X: number, Y: number, grow = 1) {
       if (!nodesReady) buildNodes();

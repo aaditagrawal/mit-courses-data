@@ -47,7 +47,7 @@ The application is live at: [https://courses.coolstuff.work](https://courses.coo
 ## Key Components
 
 ### Network Graph
-The graph shows how courses connect to departments and degrees. Its layout is computed during the build. Dragged nodes stay where you release them. Zoom, pan, and keyboard controls respond directly to input.
+The graph shows how courses connect to departments and degrees. Drag a node to pull its neighbors along, then release it to let the graph settle. Tap a course to open it or hold it to read its details. Drag empty space to pan, pinch or scroll to zoom, and use the fit button to reset the view. With the graph focused, the arrow keys pan, + and − zoom, and Home resets the map.
 
 ### Command Menu
 Open the search menu with Ctrl+K or Cmd+K. The menu shows local matches while loading the full-text index. It also works in browsers without WebMCP.
@@ -93,7 +93,7 @@ bun run workers:test      # static build, tests and Wrangler dry run
 Cloudflare Workers Builds runs `bun run workers:build` and then `bun run workers:deploy` on pushes to `main`. The configuration in [wrangler.worker.jsonc](wrangler.worker.jsonc) serves [courses.coolstuff.work](https://courses.coolstuff.work). The separate Pages fallback uses `bun run pages:build` and [wrangler.jsonc](wrangler.jsonc).
 
 - The [build](scripts/static/build.ts) compiles the existing route components and StyleX styles to `out/public`. The course catalogue, degree pages, docs, project pages and map load as static documents. Navigation prefetches only on intent in supporting browsers. Content-addressed assets can be cached for a year. HTML revalidates.
-- [Graph layout](scripts/static/map/layout.ts) runs at build time. The first frame uses Canvas 2D. Accelerated browsers can switch to WebGL after that frame. Pointer interactions use a spatial grid. Only the build runs the layout simulation.
+- [Graph layout](scripts/static/map/layout.ts) runs at build time. The first frame uses Canvas 2D. Accelerated browsers can switch to WebGL after that frame. A [spring simulation](scripts/static/map/client/simulation.ts) runs briefly on entry and during node interactions, then stops rendering when the graph settles. Reduced motion keeps direct dragging and skips the simulation.
 - The keyboard menu and agent tools share a lazy, compressed [search index](scripts/static/ranked/build.ts). The browser downloads the index once per cache lifetime and ranks queries locally. Full degree and department records are separate static assets fetched as needed.
 - The deployment consists entirely of assets under `out/public`. Rebuild whenever data changes. Run `bun run workers:build --force` to bypass the content check. The layout cache in `.wrangler/layout-cache` is disposable.
 - The custom domain still rewrites homepage requests from older Next.js clients with the RSC header to `/index.rsc`. The static build returns HTML there so these clients can reload the page. New pages use ordinary links.

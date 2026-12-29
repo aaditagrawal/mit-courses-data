@@ -48,7 +48,7 @@
 }
 #webmcp-guide textarea {
   resize: vertical;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   field-sizing: content;
 }
 #webmcp-guide pre {
@@ -66,20 +66,22 @@
 }
 #webmcp-guide [data-answer] {
   justify-content: space-between;
+  align-items: center;
 }
 #webmcp-guide [data-answer]:has(output:empty) {
   display: none;
 }
 #webmcp-guide form button:not([hidden]) {
   display: inline-flex;
-  gap: 0.45rem;
+  min-height: 2.75rem;
+  gap: 0.5rem;
   align-items: center;
+  justify-content: center;
   font-size: 0.8rem;
   cursor: pointer;
   white-space: nowrap;
 }
 #webmcp-guide button[type="submit"] {
-  min-height: 2.5rem;
   background: var(--foreground);
   color: var(--background);
   border-radius: 0.5rem;
@@ -93,14 +95,18 @@
 }
 #webmcp-guide summary {
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
   width: max-content;
   font-size: 0.8rem;
 }
 #webmcp-guide summary::before {
-  content: "+ ";
+  content: "+";
 }
 #webmcp-guide details[open] summary::before {
-  content: "− ";
+  content: "−";
 }
 #webmcp-guide summary:hover,
 #webmcp-guide [data-hide]:hover,
@@ -116,6 +122,9 @@
 @media (max-width: 36rem) {
   #webmcp-guide [data-example] {
     flex-direction: column;
+  }
+  #webmcp-guide button[type="submit"] {
+    align-self: stretch;
   }
   #webmcp-guide textarea {
     min-height: 4.1rem;
