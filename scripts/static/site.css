@@ -15,10 +15,6 @@
 html:has(#palette[open]) {
   overflow: hidden;
 }
-#palette input {
-  min-width: 0;
-  padding-right: 1.6rem;
-}
 #matches {
   max-height: min(300px, calc(100dvh - 7rem)) !important;
   overscroll-behavior: contain;

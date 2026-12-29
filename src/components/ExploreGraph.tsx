@@ -16,7 +16,7 @@ const NetworkGraph = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className={styleClass("componentsExploreGraphStyle1")} style={{ minHeight: "600px" }}>
+      <div className={styleClass("componentsExploreGraphStyle1")}>
         <div className={styleClass("componentsExploreGraphStyle2")}>Loading graph...</div>
       </div>
     ),

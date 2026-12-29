@@ -152,22 +152,38 @@ export function createHits(s: Scene) {
       v = Math.floor((Y - gy) / C);
     return u < 0 || v < 0 || u >= cols || v >= rows ? -1 : v * cols + u;
   };
+  // Match vis-network's pointer box (one unit wider, one unit shorter).
+  const contains = (i: number, X: number, Y: number) =>
+    Math.abs(X - x[i]) < r[i] + 1 && Math.abs(Y - y[i]) < r[i] - 1;
   return {
     moved() {
       nodesReady = edgesReady = false;
     },
-    /** grow 1 is vis-network's pointer box (one unit wider, one unit shorter), 0 is its tooltip point test. */
-    node(X: number, Y: number, grow = 1) {
+    // Use only on a missed touch press. On a phone some course dots
+    // are smaller than a fingertip, even with the whole graph in view.
+    nearest(X: number, Y: number, radius: number) {
+      let best = radius * radius,
+        hit = -1;
+      for (let i = 0; i < n; i++) {
+        const distance = (X - x[i]) ** 2 + (Y - y[i]) ** 2;
+        if (distance < best) {
+          best = distance;
+          hit = i;
+        }
+      }
+      return hit;
+    },
+    node(X: number, Y: number, moving = false) {
+      // During simulation there's only one pointer to check per frame.
+      // Scan back-to-front instead of allocating a grid that's immediately stale.
+      if (moving) {
+        for (let i = n - 1; i >= 0; i--) if (contains(i, X, Y)) return i;
+        return -1;
+      }
       if (!nodesReady) buildNodes();
       const q = cell(X, Y);
       if (q >= 0)
-        for (let k = ns[q + 1] - 1, e = ns[q]; k >= e; k--) {
-          const i = nl[k],
-            R = r[i],
-            dx = X - x[i],
-            dy = Y - y[i];
-          if (dx < R + grow && dx > -R - grow && dy < R - grow && dy > grow - R) return i;
-        }
+        for (let k = ns[q + 1] - 1, e = ns[q]; k >= e; k--) if (contains(nl[k], X, Y)) return nl[k];
       return -1;
     },
     edge(X: number, Y: number) {

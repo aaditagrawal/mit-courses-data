@@ -13,10 +13,6 @@ export default function Home() {
 
         <div className={styleClass("appPageStyle6")}>
           <CommandMenuTrigger />
-          <p className={styleClass("appPageStyle7")}>
-            Press <kbd className={styleClass("appPageStyle8")}>Ctrl</kbd> +{" "}
-            <kbd className={styleClass("appPageStyle8")}>K</kbd> to search
-          </p>
         </div>
 
         {/* Explore Graph Link */}

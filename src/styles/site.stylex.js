@@ -115,29 +115,21 @@ export const styles = stylex.create({
       "default": "var(--background)",
       "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--background) 80%, transparent)"
     },
-    "padding": {
-      "default": "calc(var(--spacing) * 4)",
-      "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
-    },
     "--tw-backdrop-blur": "blur(var(--blur-sm))",
     "WebkitBackdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)",
     "backdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)",
-    "paddingInline": null,
-    "paddingBlock": null,
-    "paddingTop": null,
-    "paddingRight": null,
-    "paddingBottom": null,
-    "paddingLeft": null,
-    "paddingInlineStart": null,
-    "paddingInlineEnd": null,
-    "paddingBlockStart": null,
-    "paddingBlockEnd": null
+    "paddingInline": {
+      "default": "calc(var(--spacing) * 4)",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
+    },
+    "paddingBlock": "calc(var(--spacing) * 2.5)"
   },
   "appCourseCodePageStyle7": {
     "display": "flex",
     "alignItems": "center",
-    "gap": "calc(var(--spacing) * 2)",
-    "color": "var(--muted-foreground)"
+    "gap": "calc(var(--spacing) * 2.5)",
+    "color": "var(--muted-foreground)",
+    "minHeight": "calc(var(--spacing) * 11)"
   },
   "appCourseCodePageStyle8": {
     "height": "calc(var(--spacing) * 4)",
@@ -145,14 +137,8 @@ export const styles = stylex.create({
   },
   "appCourseCodePageStyle9": {
     "fontFamily": "Commit Mono,ui-monospace,monospace",
-    "fontSize": {
-      "default": "var(--text-xs)",
-      "@media (min-width:40rem)": "var(--text-sm)"
-    },
-    "lineHeight": {
-      "default": "var(--tw-leading,var(--text-xs--line-height))",
-      "@media (min-width:40rem)": "var(--tw-leading,var(--text-sm--line-height))"
-    },
+    "fontSize": "var(--text-sm)",
+    "lineHeight": "var(--text-sm--line-height)",
     "--tw-leading": null
   },
   "appCourseCodePageStyle10": {
@@ -184,10 +170,8 @@ export const styles = stylex.create({
     "gap": "calc(var(--spacing) * 2)"
   },
   "appCourseCodePageStyle14": {
-    "maxWidth": "200px",
-    "textOverflow": "ellipsis",
-    "whiteSpace": "nowrap",
-    "overflow": "hidden",
+    "maxWidth": "100%",
+    "whiteSpace": "normal",
     "borderColor": {
       "default": "var(--accent-foreground)",
       "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--accent-foreground) 20%, transparent)"
@@ -199,7 +183,13 @@ export const styles = stylex.create({
     "letterSpacing": "var(--tracking-wider)",
     "color": "var(--muted-foreground)",
     "textTransform": "uppercase",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "textAlign": "center",
+    "overflowWrap": "anywhere",
+    "textWrap": "balance",
+    "paddingBlock": "calc(var(--spacing) * 1)",
+    "paddingInline": "calc(var(--spacing) * 3)",
+    "borderRadius": "var(--radius)"
   },
   "appCourseCodePageStyle15": {
     "maxWidth": {
@@ -361,7 +351,8 @@ export const styles = stylex.create({
     "paddingInlineStart": null,
     "paddingInlineEnd": null,
     "paddingBlockStart": null,
-    "paddingBlockEnd": null
+    "paddingBlockEnd": null,
+    "overflowWrap": "anywhere"
   },
   "appCourseCodePageStyle32": {},
   "appCourseCodePageStyle33": {
@@ -453,12 +444,19 @@ export const styles = stylex.create({
     "maxWidth": "1400px",
     "marginInline": "auto",
     "display": "flex",
-    "height": "calc(var(--spacing) * 14)",
     "alignItems": "center",
-    "paddingLeft": "calc(var(--spacing) * 6)"
+    "paddingLeft": {
+      "default": "calc(var(--spacing) * 4)",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
+    },
+    "minHeight": "calc(var(--spacing) * 16)",
+    "paddingRight": "calc(var(--spacing) * 17)"
   },
   "appDegreeSlugPageStyle4": {
-    "marginRight": "calc(var(--spacing) * 6)",
+    "marginRight": {
+      "default": "calc(var(--spacing) * 4)",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
+    },
     "display": "flex",
     "alignItems": "center",
     "fontSize": "var(--text-sm)",
@@ -466,7 +464,9 @@ export const styles = stylex.create({
     "--tw-font-weight": "var(--font-weight-medium)",
     "fontWeight": "var(--font-weight-medium)",
     "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 11)",
+    "whiteSpace": "nowrap"
   },
   "appDegreeSlugPageStyle5": {
     "fontFamily": "Commit Mono,ui-monospace,monospace"
@@ -479,7 +479,10 @@ export const styles = stylex.create({
     "overflow": "hidden"
   },
   "appDegreeSlugPageStyle7": {
-    "marginRight": "calc(var(--spacing) * 4)",
+    "marginRight": {
+      "default": "0",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 4)"
+    },
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "overflow": "hidden",
@@ -922,7 +925,8 @@ export const styles = stylex.create({
     "paddingInlineStart": null,
     "paddingInlineEnd": null,
     "paddingBlockStart": null,
-    "paddingBlockEnd": null
+    "paddingBlockEnd": null,
+    "gap": "calc(var(--spacing) * 3)"
   },
   "appDegreeSlugPageStyle72": {
     "display": "flex",
@@ -988,7 +992,11 @@ export const styles = stylex.create({
   },
   "appDegreeSlugPageStyle81": {
     "display": "flex",
-    "alignItems": "center",
+    "alignItems": {
+      "default": "flex-start",
+      "@media (min-width:32rem)": "center"
+    },
+    "gap": "calc(var(--spacing) * 3)",
     "justifyContent": "space-between",
     "borderRadius": ".25rem",
     "padding": "calc(var(--spacing) * 2)",
@@ -1004,12 +1012,17 @@ export const styles = stylex.create({
     "paddingBlockEnd": null
   },
   "appDegreeSlugPageStyle82": {
-    "display": "flex",
+    "display": "grid",
     "alignItems": "center",
-    "gap": "calc(var(--spacing) * 3)"
+    "gridTemplateColumns": {
+      "default": "minmax(0,1fr)",
+      "@media (min-width:32rem)": "5rem minmax(0,1fr)"
+    },
+    "columnGap": "calc(var(--spacing) * 3)",
+    "rowGap": "var(--spacing)"
   },
   "appDegreeSlugPageStyle83": {
-    "width": "calc(var(--spacing) * 20)",
+    "whiteSpace": "nowrap",
     "fontFamily": "Commit Mono,ui-monospace,monospace",
     "fontSize": "var(--text-xs)",
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
@@ -1019,6 +1032,7 @@ export const styles = stylex.create({
     "--tw-leading": null
   },
   "appDegreeSlugPageStyle84": {
+    "overflowWrap": "anywhere",
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "--tw-font-weight": "var(--font-weight-medium)",
@@ -1063,7 +1077,11 @@ export const styles = stylex.create({
   "appDegreeSlugPageStyle89": {},
   "appDegreeSlugPageStyle90": {
     "display": "flex",
-    "alignItems": "center",
+    "alignItems": {
+      "default": "flex-start",
+      "@media (min-width:32rem)": "center"
+    },
+    "gap": "calc(var(--spacing) * 3)",
     "justifyContent": "space-between",
     "borderRadius": ".25rem",
     "padding": "calc(var(--spacing) * 2)",
@@ -1098,8 +1116,8 @@ export const styles = stylex.create({
     "textAlign": "center"
   },
   "appDegreePageStyle4": {
-    "marginBottom": "calc(var(--spacing) * 6)",
-    "display": "inline-block",
+    "marginBottom": "calc(var(--spacing) * 3)",
+    "display": "inline-flex",
     "fontFamily": "Commit Mono,ui-monospace,monospace",
     "fontSize": "var(--text-xs)",
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
@@ -1107,7 +1125,9 @@ export const styles = stylex.create({
     "letterSpacing": "var(--tracking-wider)",
     "color": "var(--muted-foreground)",
     "textTransform": "uppercase",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 11)",
+    "alignItems": "center"
   },
   "appDegreePageStyle6": {
     "marginBottom": "calc(var(--spacing) * 4)",
@@ -1241,15 +1261,16 @@ export const styles = stylex.create({
     "color": "var(--muted-foreground)"
   },
   "appExplorePageStyle1": {
-    "minHeight": "100vh",
     "backgroundColor": "var(--background)",
-    "color": "var(--foreground)"
+    "color": "var(--foreground)",
+    "display": "flex",
+    "flexDirection": "column",
+    "height": {
+      "default": "100vh",
+      "@supports (height:100dvh)": "100dvh"
+    }
   },
   "appExplorePageStyle2": {
-    "position": "fixed",
-    "top": "0",
-    "right": "0",
-    "left": "0",
     "zIndex": "50",
     "borderBottomStyle": "var(--tw-border-style)",
     "borderBottomWidth": "1px",
@@ -1261,35 +1282,69 @@ export const styles = stylex.create({
       "default": "var(--background)",
       "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--background) 80%, transparent)"
     },
-    "paddingInline": "calc(var(--spacing) * 6)",
-    "paddingBlock": "calc(var(--spacing) * 4)",
+    "paddingInline": {
+      "default": "calc(var(--spacing) * 4)",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
+    },
+    "paddingBlock": "calc(var(--spacing) * 2.5)",
     "--tw-backdrop-blur": "blur(var(--blur-md))",
     "WebkitBackdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)",
-    "backdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)"
+    "backdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)",
+    "flexShrink": "0"
   },
   "appExplorePageStyle3": {
     "marginInline": "auto",
-    "display": "flex",
+    "display": "grid",
     "maxWidth": "var(--container-7xl)",
     "alignItems": "center",
-    "justifyContent": "space-between"
+    "gridTemplateColumns": "auto 1px minmax(0,1fr)",
+    "columnGap": {
+      "default": "calc(var(--spacing) * 3)",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 4)"
+    }
   },
   "appExplorePageStyle4": {
-    "display": "flex",
-    "alignItems": "center",
-    "gap": "calc(var(--spacing) * 4)"
+    "fontFamily": "Commit Mono,ui-monospace,monospace",
+    "fontSize": "var(--text-xs)",
+    "letterSpacing": {
+      "default": "-0.03em",
+      "@media (min-width:22rem)": "normal"
+    },
+    "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
+    "color": "var(--muted-foreground)",
+    "--tw-leading": null,
+    "gridColumn": {
+      "default": "1 / -1",
+      "@media (min-width:32rem)": "3"
+    },
+    "paddingRight": {
+      "default": "0",
+      "@media (min-width:32rem)": "calc(var(--spacing) * 13)"
+    }
   },
   "appExplorePageStyle5": {
     "fontFamily": "Commit Mono,ui-monospace,monospace",
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 11)",
+    "display": "inline-flex",
+    "alignItems": "center",
+    "whiteSpace": "nowrap",
+    "gridRow": {
+      "default": "1",
+      "@media (min-width:32rem)": "1 / 3"
+    }
   },
   "appExplorePageStyle6": {
     "height": "calc(var(--spacing) * 4)",
     "width": "1px",
-    "backgroundColor": "var(--border)"
+    "backgroundColor": "var(--border)",
+    "gridRow": {
+      "default": "1",
+      "@media (min-width:32rem)": "1 / 3"
+    }
   },
   "appExplorePageStyle7": {
     "fontSize": "var(--text-lg)",
@@ -1298,11 +1353,12 @@ export const styles = stylex.create({
     "fontWeight": "var(--font-weight-semibold)",
     "--tw-tracking": "var(--tracking-tight)",
     "letterSpacing": "var(--tracking-tight)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "paddingRight": "calc(var(--spacing) * 13)"
   },
   "appExplorePageStyle9": {
-    "height": "100vh",
-    "paddingTop": "calc(var(--spacing) * 20)"
+    "flex": "1",
+    "minHeight": "0"
   },
   "appLayoutStyle1": {
     "backgroundColor": "var(--background)",
@@ -1526,6 +1582,8 @@ export const styles = stylex.create({
   "appNotFoundStyle16": {
     "display": "inline-flex",
     "alignItems": "center",
+    "justifyContent": "center",
+    "minHeight": "calc(var(--spacing) * 11)",
     "gap": "calc(var(--spacing) * 2)",
     "borderRadius": "var(--radius)",
     "borderStyle": "var(--tw-border-style)",
@@ -1540,8 +1598,8 @@ export const styles = stylex.create({
     },
     "paddingInline": "calc(var(--spacing) * 4)",
     "paddingBlock": "calc(var(--spacing) * 2)",
-    "fontSize": "var(--text-xs)",
-    "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
+    "fontSize": "var(--text-sm)",
+    "lineHeight": "var(--text-sm--line-height)",
     "color": "var(--muted-foreground)",
     "--tw-leading": null
   },
@@ -1563,21 +1621,12 @@ export const styles = stylex.create({
     "alignItems": "center",
     "justifyContent": "center",
     "backgroundColor": "var(--background)",
-    "padding": {
+    "color": "var(--foreground)",
+    "paddingInline": {
       "default": "calc(var(--spacing) * 4)",
       "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
     },
-    "color": "var(--foreground)",
-    "paddingInline": null,
-    "paddingBlock": null,
-    "paddingTop": null,
-    "paddingRight": null,
-    "paddingBottom": null,
-    "paddingLeft": null,
-    "paddingInlineStart": null,
-    "paddingInlineEnd": null,
-    "paddingBlockStart": null,
-    "paddingBlockEnd": null
+    "paddingBlock": "calc(var(--spacing) * 14)"
   },
   "appPageStyle2": {
     "zIndex": "10",
@@ -1638,31 +1687,24 @@ export const styles = stylex.create({
     "width": "100%",
     "maxWidth": "var(--container-xl)"
   },
-  "appPageStyle7": {
-    "marginTop": "calc(var(--spacing) * 4)",
-    "fontFamily": "Commit Mono,ui-monospace,monospace",
-    "fontSize": "var(--text-xs)",
-    "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
-    "color": "var(--muted-foreground)",
-    "opacity": ".6",
-    "--tw-leading": null
-  },
-  "appPageStyle8": {
-    "borderRadius": ".25rem",
-    "borderStyle": "var(--tw-border-style)",
-    "borderWidth": "1px",
-    "paddingInline": "var(--spacing)"
-  },
   "appPageStyle10": {
-    "display": "flex",
-    "flexWrap": "wrap",
-    "justifyContent": "center",
-    "gap": "calc(var(--spacing) * 4)"
+    "display": "grid",
+    "width": "100%",
+    "maxWidth": "var(--container-lg)",
+    "gridTemplateColumns": {
+      "default": "minmax(0,1fr)",
+      "@media (min-width:35rem)": "auto auto auto"
+    },
+    "gap": "calc(var(--spacing) * 2.5)"
   },
   "appPageStyle11": {
     "display": "inline-flex",
     "alignItems": "center",
-    "gap": "calc(var(--spacing) * 2)",
+    "whiteSpace": "nowrap",
+    "gap": {
+      "default": "calc(var(--spacing) * 3)",
+      "@media (min-width:35rem)": "calc(var(--spacing) * 2.5)"
+    },
     "borderRadius": "var(--radius)",
     "borderStyle": "var(--tw-border-style)",
     "borderWidth": "1px",
@@ -1674,22 +1716,35 @@ export const styles = stylex.create({
       "default": "var(--secondary)",
       "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--secondary) 50%, transparent)"
     },
-    "paddingInline": "calc(var(--spacing) * 4)",
+    "paddingInline": {
+      "default": "calc(var(--spacing) * 4)",
+      "@media (min-width:35rem)": "calc(var(--spacing) * 3.5)"
+    },
     "paddingBlock": "calc(var(--spacing) * 2)",
     "fontFamily": "Commit Mono,ui-monospace,monospace",
     "fontSize": "var(--text-sm)",
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
-    "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "color": "var(--foreground)",
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 11)",
+    "justifyContent": "center"
   },
   "appPageStyle12": {
-    "opacity": ".6"
+    "opacity": ".75",
+    "flexShrink": "0"
   },
   "appPageStyle13": {
-    "opacity": "0"
+    "opacity": ".6",
+    "marginInlineStart": {
+      "default": "auto",
+      "@media (min-width:35rem)": "0"
+    }
   },
   "appPageStyle20": {
-    "marginTop": "calc(var(--spacing) * 12)"
+    "marginTop": {
+      "default": "calc(var(--spacing) * 3)",
+      "@media (min-width:40rem)": "calc(var(--spacing) * 8)"
+    }
   },
   "appPageStyle21": {
     "fontSize": "var(--text-sm)",
@@ -1742,16 +1797,18 @@ export const styles = stylex.create({
       "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--border) 50%, transparent)"
     },
     "backgroundColor": "var(--background)",
-    "paddingInline": "calc(var(--spacing) * 3)",
+    "paddingInline": "calc(var(--spacing) * 4)",
     "paddingBlock": "calc(var(--spacing) * 2)",
-    "fontSize": "var(--text-xs)",
-    "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
-    "--tw-leading": null
+    "fontSize": "var(--text-sm)",
+    "lineHeight": "var(--text-sm--line-height)",
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 11)",
+    "justifyContent": "center"
   },
   "appPageStyle25": {
     "fontSize": "var(--text-xs)",
     "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
-    "opacity": ".6",
+    "opacity": ".85",
     "--tw-leading": null
   },
   "appPageStyle26": {
@@ -1818,17 +1875,19 @@ export const styles = stylex.create({
       "default": "calc(var(--spacing) * 4)",
       "@media (min-width:40rem)": "calc(var(--spacing) * 6)"
     },
-    "paddingBlock": "calc(var(--spacing) * 16)"
+    "paddingTop": "calc(var(--spacing) * 2.5)",
+    "paddingBottom": "calc(var(--spacing) * 16)"
   },
   "componentsApiDocsPageStyle4": {
     "display": "inline-flex",
     "alignItems": "center",
-    "gap": "calc(var(--spacing) * 2)",
+    "gap": "calc(var(--spacing) * 2.5)",
     "fontFamily": "Commit Mono,ui-monospace,monospace",
-    "fontSize": "var(--text-xs)",
-    "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
+    "fontSize": "var(--text-sm)",
+    "lineHeight": "var(--text-sm--line-height)",
     "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 11)"
   },
   "componentsApiDocsPageStyle5": {
     "height": "calc(var(--spacing) * 3.5)",
@@ -2045,33 +2104,47 @@ export const styles = stylex.create({
     "alignItems": "center",
     "borderBottomStyle": "var(--tw-border-style)",
     "borderBottomWidth": "1px",
-    "paddingInline": "calc(var(--spacing) * 3)"
+    "paddingLeft": "calc(var(--spacing) * 4)",
+    "paddingRight": "calc(var(--spacing) * 13)",
+    "gap": "calc(var(--spacing) * 2.5)"
   },
   "componentsCommandMenuStyle2": {
-    "marginRight": "calc(var(--spacing) * 2)",
     "height": "calc(var(--spacing) * 4)",
     "width": "calc(var(--spacing) * 4)",
     "flexShrink": "0",
-    "opacity": ".5"
+    "opacity": ".75"
   },
   "componentsCommandMenuStyle3": {
     "display": "flex",
-    "height": "calc(var(--spacing) * 11)",
+    "height": "calc(var(--spacing) * 13)",
     "width": "100%",
     "borderRadius": "calc(var(--radius) - 2px)",
     "backgroundColor": "#0000",
     "paddingBlock": "calc(var(--spacing) * 3)",
-    "fontSize": "var(--text-sm)",
-    "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
+    "fontSize": "1rem",
+    "lineHeight": "1.5",
     "--tw-outline-style": "none",
     "outlineStyle": "none",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "minWidth": "0",
+    "textOverflow": "ellipsis"
   },
   "componentsCommandMenuStyle5": {
     "display": "flex",
     "minWidth": "0",
     "flex": "1",
-    "flexDirection": "column"
+    "flexDirection": "column",
+    "gap": "calc(var(--spacing) * 0.5)"
+  },
+  "searchResultLabel": {
+    "display": "grid",
+    "alignItems": "center",
+    "gridTemplateColumns": {
+      "default": "minmax(0,1fr) auto",
+      "@media (min-width:32rem)": "auto minmax(0,1fr) auto"
+    },
+    "columnGap": "calc(var(--spacing) * 2)",
+    "rowGap": "calc(var(--spacing) * 0.5)"
   },
   "componentsCommandMenuStyle6": {
     "textOverflow": "ellipsis",
@@ -2081,15 +2154,24 @@ export const styles = stylex.create({
     "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
     "--tw-font-weight": "var(--font-weight-medium)",
     "fontWeight": "var(--font-weight-medium)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "gridRow": {
+      "default": "2",
+      "@media (min-width:32rem)": "auto"
+    },
+    "gridColumn": {
+      "default": "1 / -1",
+      "@media (min-width:32rem)": "auto"
+    }
   },
   "componentsCommandMenuStyle7": {
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "overflow": "hidden",
-    "fontSize": "10px",
+    "fontSize": "var(--text-xs)",
     "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "lineHeight": "var(--text-xs--line-height)"
   },
   "componentsCommandMenuStyle11": {
     "fontFamily": "Commit Mono,ui-monospace,monospace",
@@ -2104,14 +2186,10 @@ export const styles = stylex.create({
     "--tw-leading": null
   },
   "componentsCommandMenuStyle13": {
-    "marginLeft": "auto",
-    "flexShrink": "0",
-    "fontSize": "10px",
-    "color": {
-      "default": "var(--muted-foreground)",
-      "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--muted-foreground) 60%, transparent)"
-    },
-    "--tw-leading": null
+    "fontSize": ".6875rem",
+    "color": "var(--muted-foreground)",
+    "--tw-leading": null,
+    "lineHeight": "var(--text-xs--line-height)"
   },
   "componentsCommandMenuStyle14": {
     "maxWidth": {
@@ -2121,9 +2199,10 @@ export const styles = stylex.create({
     "textOverflow": "ellipsis",
     "whiteSpace": "nowrap",
     "overflow": "hidden",
-    "fontSize": "10px",
+    "fontSize": "var(--text-xs)",
     "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "lineHeight": "var(--text-xs--line-height)"
   },
   "componentsCommandMenuStyle15": {
     "marginInline": "auto",
@@ -2132,7 +2211,7 @@ export const styles = stylex.create({
     "maxWidth": "var(--container-lg)",
     "cursor": "pointer",
     "alignItems": "center",
-    "gap": "calc(var(--spacing) * 2)",
+    "gap": "calc(var(--spacing) * 3)",
     "borderRadius": "calc(var(--radius) - 2px)",
     "borderStyle": "var(--tw-border-style)",
     "borderWidth": "1px",
@@ -2143,10 +2222,11 @@ export const styles = stylex.create({
     },
     "paddingInline": "calc(var(--spacing) * 4)",
     "paddingBlock": "calc(var(--spacing) * 2)",
-    "fontSize": "var(--text-sm)",
-    "lineHeight": "var(--tw-leading,var(--text-sm--line-height))",
+    "fontSize": "1rem",
+    "lineHeight": "1.5",
     "color": "var(--muted-foreground)",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "minHeight": "calc(var(--spacing) * 12)"
   },
   "componentsCommandMenuStyle17": {
     "flex": "1",
@@ -2154,24 +2234,27 @@ export const styles = stylex.create({
   },
   "componentsCommandMenuStyle18": {
     "pointerEvents": "none",
-    "display": "inline-flex",
-    "height": "calc(var(--spacing) * 5)",
+    "display": {
+      "default": "none",
+      "@media (hover:hover) and (pointer:fine) and (min-width:24rem)": "inline-flex"
+    },
+    "height": "calc(var(--spacing) * 6)",
     "alignItems": "center",
-    "gap": "var(--spacing)",
     "borderRadius": ".25rem",
     "borderStyle": "var(--tw-border-style)",
     "borderWidth": "1px",
     "backgroundColor": "var(--muted)",
-    "paddingInline": "calc(var(--spacing) * 1.5)",
+    "paddingInline": "calc(var(--spacing) * 2)",
     "fontFamily": "Commit Mono,ui-monospace,monospace",
-    "fontSize": "10px",
+    "fontSize": "var(--text-xs)",
     "--tw-font-weight": "var(--font-weight-medium)",
     "fontWeight": "var(--font-weight-medium)",
     "color": "var(--muted-foreground)",
     "opacity": "1",
     "WebkitUserSelect": "none",
     "userSelect": "none",
-    "--tw-leading": null
+    "--tw-leading": null,
+    "lineHeight": "var(--text-xs--line-height)"
   },
   "componentsCoursePageClientStyle5": {
     "display": "flex",
@@ -2221,9 +2304,9 @@ export const styles = stylex.create({
     "--tw-leading": null
   },
   "componentsGlobalLayoutStyle1": {
-    "position": "fixed",
-    "top": "calc(var(--spacing) * 4)",
-    "right": "calc(var(--spacing) * 4)",
+    "position": "var(--theme-toggle-position, absolute)",
+    "top": "calc(var(--spacing) * 2.5)",
+    "right": "calc(var(--spacing) * 3)",
     "zIndex": "100",
     "display": "flex",
     "gap": "calc(var(--spacing) * 3)"
@@ -2247,64 +2330,6 @@ export const styles = stylex.create({
     "justifyContent": "center",
     "opacity": "0"
   },
-  "componentsNetworkGraphStyle5": {
-    "position": "absolute",
-    "bottom": "calc(var(--spacing) * 4)",
-    "left": "calc(var(--spacing) * 4)",
-    "maxWidth": "var(--container-xs)",
-    "borderRadius": "var(--radius)",
-    "borderStyle": "var(--tw-border-style)",
-    "borderWidth": "1px",
-    "borderColor": {
-      "default": "var(--border)",
-      "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--border) 50%, transparent)"
-    },
-    "backgroundColor": {
-      "default": "var(--background)",
-      "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--background) 80%, transparent)"
-    },
-    "padding": "calc(var(--spacing) * 3)",
-    "fontFamily": "Commit Mono,ui-monospace,monospace",
-    "fontSize": "var(--text-xs)",
-    "lineHeight": "var(--tw-leading,var(--text-xs--line-height))",
-    "color": "var(--muted-foreground)",
-    "--tw-backdrop-blur": "blur(var(--blur-sm))",
-    "WebkitBackdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)",
-    "backdropFilter": "var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)",
-    "--tw-leading": null,
-    "paddingInline": null,
-    "paddingBlock": null,
-    "paddingTop": null,
-    "paddingRight": null,
-    "paddingBottom": null,
-    "paddingLeft": null,
-    "paddingInlineStart": null,
-    "paddingInlineEnd": null,
-    "paddingBlockStart": null,
-    "paddingBlockEnd": null
-  },
-  "componentsNetworkGraphStyle6": {
-    "marginBottom": "calc(var(--spacing) * 2)",
-    "--tw-font-weight": "var(--font-weight-semibold)",
-    "fontWeight": "var(--font-weight-semibold)",
-    "color": "var(--foreground)"
-  },
-  "componentsNetworkGraphStyle7": {
-    "marginTop": "calc(var(--spacing) * 2)",
-    "borderTopStyle": "var(--tw-border-style)",
-    "borderTopWidth": "1px",
-    "borderColor": {
-      "default": "var(--border)",
-      "@supports (color:color-mix(in lab, red, red))": "color-mix(in oklab, var(--border) 50%, transparent)"
-    },
-    "paddingTop": "calc(var(--spacing) * 2)"
-  },
-  "componentsNetworkGraphStyle8": {
-    "marginBottom": "var(--spacing)",
-    "--tw-font-weight": "var(--font-weight-semibold)",
-    "fontWeight": "var(--font-weight-semibold)",
-    "color": "var(--foreground)"
-  },
   "componentsCourseActionsStyle1": {
     "height": "calc(var(--spacing) * 8)",
     "width": "calc(var(--spacing) * 8)",
@@ -2312,8 +2337,6 @@ export const styles = stylex.create({
   },
   "componentsCourseActionsStyle3": {
     "marginLeft": "calc(var(--spacing) * 2)",
-    "height": "calc(var(--spacing) * 6)",
-    "width": "calc(var(--spacing) * 6)",
     "color": "var(--muted-foreground)"
   },
   "componentsModeToggleStyle1": {
@@ -2596,9 +2619,11 @@ export const styles = stylex.create({
     "--tw-leading": null
   },
   "buttonsizedefault": {
-    "height": "calc(var(--spacing) * 9)",
     "paddingInline": "calc(var(--spacing) * 4)",
-    "paddingBlock": "calc(var(--spacing) * 2)"
+    "paddingBlock": "calc(var(--spacing) * 2)",
+    "minHeight": "calc(var(--spacing) * 11)",
+    "gap": "calc(var(--spacing) * 2.5)",
+    "cursor": "pointer"
   },
   "buttonsizesm": {
     "height": "calc(var(--spacing) * 8)",
@@ -2612,8 +2637,9 @@ export const styles = stylex.create({
     "paddingInline": "calc(var(--spacing) * 6)"
   },
   "buttonsizeicon": {
-    "width": "calc(var(--spacing) * 9)",
-    "height": "calc(var(--spacing) * 9)"
+    "width": "calc(var(--spacing) * 11)",
+    "height": "calc(var(--spacing) * 11)",
+    "cursor": "pointer"
   },
   "buttonsizeicon_sm": {
     "width": "calc(var(--spacing) * 8)",
@@ -2781,7 +2807,7 @@ export const styles = stylex.create({
     "display": "flex",
     "cursor": "default",
     "alignItems": "center",
-    "gap": "calc(var(--spacing) * 2)",
+    "gap": "calc(var(--spacing) * 3)",
     "borderRadius": "calc(var(--radius) - 4px)",
     "paddingInline": "calc(var(--spacing) * 2)",
     "paddingBlock": "calc(var(--spacing) * 1.5)",
@@ -2856,11 +2882,16 @@ export const styles = stylex.create({
   },
   "componentsUiDialogStyle3": {
     "position": "absolute",
-    "top": "calc(var(--spacing) * 4)",
-    "right": "calc(var(--spacing) * 4)",
-    "borderRadius": "var(--radius-xs)",
+    "top": "calc(var(--spacing) * 1)",
+    "right": "calc(var(--spacing) * 1)",
+    "borderRadius": "calc(var(--radius) - 2px)",
     "opacity": ".7",
-    "--tw-ring-offset-color": "var(--background)"
+    "--tw-ring-offset-color": "var(--background)",
+    "height": "calc(var(--spacing) * 11)",
+    "width": "calc(var(--spacing) * 11)",
+    "display": "grid",
+    "placeItems": "center",
+    "cursor": "pointer"
   },
   "componentsUiDialogStyle5": {
     "display": "flex",

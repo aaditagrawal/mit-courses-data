@@ -1,6 +1,10 @@
 /* Compound selectors preserve the original cascade order. Specificity sentinels
  * keep these state/descendant rules above StyleX property atoms. ui-group and
  * ui-size/text-defined markers preserve the original ancestor/SVG predicates. */
+/* Pin the theme switch only on pages with a persistent navigation bar. */
+body:has(.sx-appCourseCodePageStyle5) {
+  --theme-toggle-position: fixed;
+}
 /* Spacing rules keep the original zero-specificity :where() wrapper so child
  * margin overrides still win. Unlike state rules, they intentionally have no
  * specificity sentinels. The expanded degree-page browser fixture covers this. */

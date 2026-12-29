@@ -24,6 +24,7 @@ export function create2D(canvas: HTMLCanvasElement, s: Scene): Renderer {
   const ctx = canvas.getContext("2d")!,
     { n, m, x, y, r, kind } = s,
     fill = Array.from(s.rgb, (c) => css(c)),
+    highlight = Array.from(s.rgb, (c) => css(c, 0.8)),
     sprites = new Map<number, HTMLCanvasElement>();
   let area = 0;
   const shadow = (k: number, R: number) => {
@@ -80,7 +81,7 @@ export function create2D(canvas: HTMLCanvasElement, s: Scene): Renderer {
         Y = v.y * v.dpr,
         W = canvas.width,
         H = canvas.height,
-        key = [S, W, H, hideEdges, stale].join(),
+        key = [S, W, H, hideEdges, v.dark, stale].join(),
         dx = Math.round(X - lx),
         dy = Math.round(Y - ly),
         moved =
@@ -126,7 +127,7 @@ export function create2D(canvas: HTMLCanvasElement, s: Scene): Renderer {
     if (!hideEdges) {
       ctx.setTransform(S, 0, 0, S, X, Y);
       const thin = Math.max(1, 0.3 / v.k),
-        wide = Math.max(2.5, 0.3 / v.k);
+        wide = Math.max(2.5, 0.9 / v.k);
       ctx.lineWidth = thin;
       let previous = "";
       for (let i = 0; i < m; i++) {
@@ -140,7 +141,7 @@ export function create2D(canvas: HTMLCanvasElement, s: Scene): Renderer {
           dy = Math.abs(ay - by),
           half = 0.5 * Math.max(dx, dy),
           h = s.hot[i],
-          c = h ? (kind[b] < 2 ? "rgba(132,132,132,.25)" : "rgba(132,132,132,.15)") : fill[b];
+          c = h ? highlight[b] : fill[b];
         if (c !== previous) {
           ctx.strokeStyle = previous = c;
           ctx.lineWidth = h ? wide : thin;
@@ -189,7 +190,7 @@ export function create2D(canvas: HTMLCanvasElement, s: Scene): Renderer {
     ctx.textBaseline = "hanging";
     ctx.textAlign = "center";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(0,0,0,.5)";
+    ctx.strokeStyle = v.dark ? "rgba(0,0,0,.5)" : "rgba(255,255,255,.8)";
     ctx.setTransform(S, 0, 0, S, X, Y);
     ctx.lineWidth = 2;
     for (const i of seen) {
@@ -199,7 +200,7 @@ export function create2D(canvas: HTMLCanvasElement, s: Scene): Renderer {
       const labelY = y[i] + r[i] + f / 2 + 4;
       ctx.font = (s.state[i] ? "bold " : "") + f + FACE;
       if (!kind[i]) ctx.strokeText(s.label[i], x[i], labelY);
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.fillStyle = v.dark ? `rgba(255,255,255,${a})` : `rgba(15,15,15,${a})`;
       ctx.fillText(s.label[i], x[i], labelY);
     }
     ctx.restore();
